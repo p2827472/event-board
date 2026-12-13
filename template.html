@@ -199,7 +199,7 @@ function card(e){
     e.prizeValue?`<span class="b money">💰 ${won(e.prizeValue)}</span>`:'',
     `<span class="b sc">추천 ${e.score}</span>`,
     s?`<span class="b ok">${stLabel[s]}</span>`:'',
-    !e.form?'<span class="b">응모 폼 못 찾음</span>':'',e.pasted?'<span class="b paste">공식 공지 확인 못 함 · 붙여 주신 목록</span>':(e.verified===false?'<span class="b">공식 글 미확인</span>':'')].join('');
+    !e.form?'<span class="b">응모 폼 못 찾음</span>':'',e.pasted?'<span class="b paste">공식 공지 확인 못 함 · 붙여 주신 목록</span>':e.fromBlog?'<span class="b paste">공식 공지 확인 못 함 · 경품 모음 글에서 찾음</span>':(e.verified===false?'<span class="b">공식 글 미확인</span>':'')].join('');
   const ann=e.announce?md(e.announce):(e.announceNote&&!unk(e.announceNote)?esc(e.announceNote):'확인 못 함');
   const prize=unk(e.prize)?'<span class="unk">경품 확인 못 함</span>':esc(e.prize);
   const win=unk(e.winners)?'':' · '+esc(e.winners);
@@ -233,7 +233,7 @@ function visible(){
   if(query){const q=query.toLowerCase();ev=ev.filter(e=>(e.title+' '+e.host).toLowerCase().includes(q))}
   const by={score:(a,b)=>b.score-a.score,prize:(a,b)=>b.prizeValue-a.prizeValue||(b.winnersN||0)-(a.winnersN||0),deadline:(a,b)=>a.deadline.localeCompare(b.deadline)||(b.winnersN||0)-(a.winnersN||0)}[sort];
   const keep=quick==='mine'||quick==='won';
-  return ev.sort((a,b)=>(keep?0:(!!st(a.id))-(!!st(b.id)))||(!a.form)-(!b.form)||(!!a.pasted)-(!!b.pasted)||by(a,b));
+  return ev.sort((a,b)=>(keep?0:(!!st(a.id))-(!!st(b.id)))||(!a.form)-(!b.form)||(!!(a.pasted||a.fromBlog))-(!!(b.pasted||b.fromBlog))||by(a,b));
 }
 function render(){
   summary();chips();
