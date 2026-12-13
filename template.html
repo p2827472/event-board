@@ -61,12 +61,18 @@ h1{margin:0;font-size:clamp(26px,6.4vw,34px);line-height:1.15;font-weight:700}
 .list{display:grid;gap:12px;margin-top:14px}
 .card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
 .card.sel{border-color:var(--or);background:var(--warm)}
-.card.done{border-color:var(--green)}
+.card.done{border-color:var(--green);opacity:.72}
+.card{grid-template-columns:minmax(0,1fr)}
+h3 a{color:inherit;text-decoration:none}
+.goBtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:14px;background:var(--or);color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.doneBtn{min-height:48px;padding:0 16px;border-radius:14px;border:1.5px solid var(--green);background:var(--card);color:var(--green);font-weight:700;font-size:16px;cursor:pointer}
+.doneBtn[aria-pressed="true"]{background:var(--green);color:#fff}
+.sub2{font-size:14px;color:var(--mute);text-decoration:underline;min-height:32px;display:inline-flex;align-items:center}
+.b.paste{background:light-dark(#fff3cd,#3d3315);color:var(--amber)}
+.ask{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--warm);border:1.5px dashed var(--or);border-radius:12px;padding:10px 12px;font-weight:600;margin-top:10px}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:736px;margin:0 auto;background:var(--card);border:2px solid var(--or);border-radius:16px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;z-index:5}
+.toast[hidden]{display:none}
 .card.past{opacity:.6}
-.ck{appearance:none;width:30px;height:30px;margin:2px 0 0;border-radius:9px;border:2px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-content:center}
-.ck:checked{background:var(--or);border-color:var(--or)}
-.ck:checked::after{content:"";width:8px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
-.ckx{width:30px}
 h3{margin:0;font-size:19px;line-height:1.35}
 .host{color:var(--mute);font-size:15px}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
@@ -86,17 +92,11 @@ h3{margin:0;font-size:19px;line-height:1.35}
 .mini{font-size:14px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
 .warn{font-size:14px;font-weight:600;color:var(--red);background:var(--redbg);border-radius:12px;padding:10px 12px;margin:10px 0}
 .empty{padding:28px;text-align:center;color:var(--mute);background:var(--card);border-radius:18px}
-.dock{position:fixed;left:0;right:0;bottom:0;background:light-dark(rgba(255,255,255,.96),rgba(20,20,22,.96));border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
-.dock .in{max-width:760px;margin:0 auto;display:flex;gap:8px}
-#apply{flex:1;min-height:54px;border:0;border-radius:16px;background:var(--or);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
-#apply:disabled{opacity:.45;cursor:default}
-.dock .g{min-height:54px;padding:0 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;flex:none}
 .small{font-size:13px;color:var(--mute);margin:20px 0 6px}
 details{font-size:15px;margin-top:8px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 details li{margin:4px 0}
-@media(max-width:420px){.dock .g{padding:0 10px}.sum{gap:6px}.sum span{font-size:13px}}
-@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s,background .15s}}
+@media(max-width:420px){@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s,background .15s}}
 </style>
 </head>
 <body>
@@ -115,15 +115,12 @@ details li{margin:4px 0}
 <div class="strip" id="strip"></div>
 <div class="list" id="list"></div>
 <p class="small" id="meta"></p>
-<p class="small">응모는 각 공식 페이지에서 직접 하고, 여기서는 표시만 해요. 표시는 이 기기 브라우저에만 저장돼요.</p>
+<p class="small">응모는 각 응모 폼이나 공식 페이지에서 직접 해요. 현황판은 응모했는지 알 수 없으니, 응모한 뒤 카드의 <b>응모 완료</b> 버튼을 눌러 주세요. 표시는 이 기기(휴대폰·브라우저)에만 저장돼서 다른 휴대폰과는 따로예요.</p>
 <p class="warn">⚠️ 당첨 안내라며 계좌·카드·인증번호를 묻거나 돈을 요구하면 사기예요. 기관 공식 누리집에서 당첨자 발표를 직접 확인하세요.</p>
 <p class="small" id="rule"></p>
 <details><summary>목록에서 뺀 이벤트</summary><ul id="exl"></ul></details>
 </main>
-<div class="dock"><div class="in">
-<button id="apply" disabled>🚀 선택 0건 응모 완료로 표시</button>
-<button class="g" id="all">전체</button><button class="g" id="none">해제</button><button class="g" id="find2">🔍 검색</button>
-</div></div>
+<div class="toast" id="toast" hidden role="status"></div>
 <script id="seed" type="application/json">__DATA__</script>
 <script>
 {
@@ -137,8 +134,11 @@ let state={};
 try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
 for(const k in state){if(typeof state[k]==='string')state[k]={s:state[k]}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const PKEY='event-board-pending-v1';
+let pending='';try{pending=localStorage.getItem(PKEY)||''}catch(e){}
+const setPending=id=>{pending=id;try{id?localStorage.setItem(PKEY,id):localStorage.removeItem(PKEY)}catch(e){}};
+const goUrl=e=>e.form||e.url||'';
 let quick='open',type='all',sort='deadline',query='';
-const picked=new Set();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -149,7 +149,7 @@ const unk=v=>!v||v==='확인 못 함';
 const st=id=>state[id]?.s||'';
 const isOpen=e=>days(e.deadline)>=0;
 const isRec=e=>isOpen(e)&&!st(e.id)&&e.score>=70;
-const snap=e=>({s:'applied',title:e.title,host:e.host,deadline:e.deadline,announce:e.announce,url:e.url,prizeValue:e.prizeValue||0,at:today()});
+const snap=e=>({s:'applied',title:e.title,host:e.host,deadline:e.deadline,announce:e.announce,url:goUrl(e)||e.src||'',prizeValue:e.prizeValue||0,at:today()});
 const stLabel={applied:'응모 완료',won:'당첨',lost:'미당첨'};
 const ddText=d=>d<0?'마감':d===0?'D-DAY':'D-'+d;
 
@@ -181,31 +181,37 @@ function chips(){
   $('strip').innerHTML=`🏆 공모전<b>${open.filter(e=>e.type==='contest').length}건</b> · 🎁 무인증<b>${open.filter(e=>e.type==='free').length}건</b> · 💰 발표 대기<b>${waiting.length}건${money?' ≈'+won(money):''}</b>`;
 }
 function card(e){
-  const d=days(e.deadline),s=st(e.id),sel=picked.has(e.id);
-  const can=!s&&d>=0;
+  const d=days(e.deadline),s=st(e.id);
+  const go=goUrl(e);
   const badges=[`<span class="b dd${d>3?' far':''}">${ddText(d)}</span>`,
     `<span class="b${e.type==='sns'?' sns':''}">${TYPE_NAME[e.type]||''}</span>`,
     e.prizeValue?`<span class="b money">💰 ${won(e.prizeValue)}</span>`:'',
     `<span class="b sc">추천 ${e.score}</span>`,
     s?`<span class="b ok">${stLabel[s]}</span>`:'',
-    e.verified===false?'<span class="b">공식 글 미확인</span>':''].join('');
+    e.pasted?'<span class="b paste">공식 공지 확인 못 함 · 붙여 주신 목록</span>':(e.verified===false?'<span class="b">공식 글 미확인</span>':'')].join('');
   const ann=e.announce?md(e.announce):(e.announceNote&&!unk(e.announceNote)?esc(e.announceNote):'확인 못 함');
   const prize=unk(e.prize)?'<span class="unk">경품 확인 못 함</span>':esc(e.prize);
   const win=unk(e.winners)?'':' · '+esc(e.winners);
-  const act=s?(s==='applied'?`<button class="mini" data-set="won" data-id="${esc(e.id)}">당첨</button><button class="mini" data-set="lost" data-id="${esc(e.id)}">미당첨</button>`:'')+`<button class="mini" data-set="" data-id="${esc(e.id)}">되돌리기</button>`:'';
-  return `<article class="card${sel?' sel':''}${s?' done':''}${d<0?' past':''}">
-  ${can?`<input class="ck" type="checkbox" aria-label="${esc(e.title)} 선택" data-pick="${esc(e.id)}"${sel?' checked':''}>`:'<span class="ckx"></span>'}
-  <div><h3>${esc(e.title)}</h3><div class="host">${esc(e.host)}</div>
+  const goA=(label,cls)=>`<a class="${cls}" href="${esc(go)}" target="_blank" rel="noopener" data-go="${esc(e.id)}">${label}</a>`;
+  const title=go?`<a href="${esc(go)}" target="_blank" rel="noopener" data-go="${esc(e.id)}">${esc(e.title)}</a>`:esc(e.title);
+  const mainBtn=d<0?'':go?goA(e.form?'응모 폼 바로가기 →':'응모하러 가기 →','goBtn'):(e.src?`<a class="goBtn" href="${esc(e.src)}" target="_blank" rel="noopener" data-go="${esc(e.id)}">기사에서 확인 →</a>`:'<span class="unk">응모 링크 없음</span>');
+  const doneBtn=(!s||s==='applied')?`<button class="doneBtn" data-toggle="${esc(e.id)}" aria-pressed="${s==='applied'}">${s==='applied'?'✓ 응모 완료 (누르면 취소)':'✅ 응모 완료'}</button>`:'';
+  const after=s?(s==='applied'?`<button class="mini" data-set="won" data-id="${esc(e.id)}">당첨</button><button class="mini" data-set="lost" data-id="${esc(e.id)}">미당첨</button>`:`<button class="mini" data-set="" data-id="${esc(e.id)}">되돌리기</button>`):'';
+  const links=[e.form&&e.url?`<a class="sub2" href="${esc(e.url)}" target="_blank" rel="noopener">공식 공지</a>`:'',(go&&e.src)?`<a class="sub2" href="${esc(e.src)}" target="_blank" rel="noopener">기사 보기</a>`:''].join('');
+  const ask=(pending===e.id&&!s)?`<div class="ask">응모하셨어요? <button class="doneBtn" data-toggle="${esc(e.id)}" aria-pressed="false">완료로 표시</button><button class="mini" data-dismiss="1">아직이요</button></div>`:'';
+  return `<article class="card${s?' done':''}${d<0?' past':''}" id="c-${esc(e.id)}">
+  <div><h3>${title}</h3><div class="host">${esc(e.host)}</div>
   <div class="badges">${badges}</div>
   <div class="prize">🎁 ${prize}${win}</div>
   <div class="how">${esc(e.how)}</div>
   <div class="meta"><span>마감 ${md(e.deadline)}</span><span>발표 ${ann}</span><span>입력 ${unk(e.asks)?'확인 못 함':esc(e.asks)}</span></div>
   ${e.source?`<div class="note">공식 출처: ${esc(e.source)}</div>`:''}<div class="note">추천 이유: ${esc(e.why)}</div>
   ${e.note?`<div class="note">${esc(e.note)}</div>`:''}
-  <div class="foot">${e.url?`<a class="go" href="${esc(e.url)}" target="_blank" rel="noopener">공식 페이지에서 응모 →</a>`:(e.src?'':'<span class="unk">공식 링크 없음</span>')}${e.src?`<a class="go" href="${esc(e.src)}" target="_blank" rel="noopener">기사 보기 →</a>`:''}${act}</div></div></article>`;
+  <div class="foot">${mainBtn}${doneBtn}${after}</div>
+  ${links?`<div class="foot">${links}</div>`:''}${ask}</div></article>`;
 }
 function mineCard(id,r){
-  return `<article class="card done"><span class="ckx"></span><div><h3>${esc(r.title||id)}</h3><div class="host">${esc(r.host||'')}</div>
+  return `<article class="card done"><div><h3>${esc(r.title||id)}</h3><div class="host">${esc(r.host||'')}</div>
   <div class="badges"><span class="b ok">${stLabel[r.s]||''}</span>${r.announce?`<span class="b">발표 ${md(r.announce)}</span>`:''}</div>
   <div class="meta">목록에서 내려간 이벤트예요${r.at?' · '+md(r.at)+' 표시':''}</div>
   <div class="foot">${r.url?`<a class="go" href="${esc(r.url)}" target="_blank" rel="noopener">공식 페이지 →</a>`:''}${r.s==='applied'?`<button class="mini" data-set="won" data-id="${esc(id)}">당첨</button><button class="mini" data-set="lost" data-id="${esc(id)}">미당첨</button>`:''}<button class="mini" data-set="" data-id="${esc(id)}">되돌리기</button></div></div></article>`;
@@ -214,17 +220,23 @@ function visible(){
   let ev=pool().filter(e=>type==='all'||e.type===type);
   if(query){const q=query.toLowerCase();ev=ev.filter(e=>(e.title+' '+e.host).toLowerCase().includes(q))}
   const by={score:(a,b)=>b.score-a.score,prize:(a,b)=>b.prizeValue-a.prizeValue||(b.winnersN||0)-(a.winnersN||0),deadline:(a,b)=>a.deadline.localeCompare(b.deadline)||(b.winnersN||0)-(a.winnersN||0)}[sort];
-  return ev.sort(by);
+  const keep=quick==='mine'||quick==='won';
+  return ev.sort((a,b)=>(keep?0:(!!st(a.id))-(!!st(b.id)))||(!!a.pasted)-(!!b.pasted)||by(a,b));
 }
 function render(){
-  for(const id of [...picked])if(!data.events.some(e=>e.id===id&&!st(id)&&isOpen(e)))picked.delete(id);
   summary();chips();
   const ev=visible();
   $('cap').textContent=`${CAP[quick]}  ${ev.length}건`;
   let html=ev.map(card).join('');
   if(quick==='mine'||quick==='won'){const ids=new Set(data.events.map(e=>e.id));for(const [id,r] of Object.entries(state))if(!ids.has(id)&&(quick==='mine'||r.s==='won'))html+=mineCard(id,r)}
   $('list').innerHTML=html||'<div class="empty">여기에 해당하는 이벤트가 없어요.</div>';
-  $('apply').textContent=`🚀 선택 ${picked.size}건 응모 완료로 표시`;$('apply').disabled=!picked.size;
+  toast();
+}
+function toast(){
+  const t=$('toast'),e=pending&&!st(pending)?data.events.find(x=>x.id===pending):null;
+  if(!e){t.hidden=true;t.innerHTML='';return}
+  t.innerHTML=`‘${esc(e.title)}’ 응모하셨어요? <button class="doneBtn" data-toggle="${esc(e.id)}" aria-pressed="false">완료로 표시</button><button class="mini" data-dismiss="1">아직이요</button>`;
+  t.hidden=false;
 }
 function meta(){
   $('meta').textContent=`이벤트 정보 확인일 ${data.checked}. 마감·경품은 바뀔 수 있으니 응모 전에 공식 페이지를 한 번 더 보세요.`;
@@ -235,12 +247,16 @@ const toggleFind=()=>{$('q').hidden=!$('q').hidden;if(!$('q').hidden)$('q').focu
 $('quick').addEventListener('click',ev=>{const b=ev.target.closest('[data-q]');if(!b)return;quick=b.dataset.q;render()});
 $('types').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(!b)return;type=b.dataset.t;render()});
 document.querySelector('.sort').addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if(!b)return;sort=b.dataset.s;render()});
-$('list').addEventListener('change',ev=>{const id=ev.target.dataset.pick;if(!id)return;ev.target.checked?picked.add(id):picked.delete(id);render()});
 $('list').addEventListener('click',ev=>{const b=ev.target.closest('[data-set]');if(!b)return;const v=b.dataset.set,id=b.dataset.id;if(v){const e=data.events.find(x=>x.id===id);state[id]={...(state[id]||(e?snap(e):{})),s:v}}else delete state[id];save();render()});
-$('apply').addEventListener('click',()=>{for(const id of picked){const e=data.events.find(x=>x.id===id);if(e)state[id]=snap(e)}picked.clear();save();render()});
-$('all').addEventListener('click',()=>{for(const e of visible())if(!st(e.id)&&isOpen(e))picked.add(e.id);render()});
-$('none').addEventListener('click',()=>{picked.clear();render()});
-$('find').addEventListener('click',toggleFind);$('find2').addEventListener('click',toggleFind);
+const onAct=ev=>{
+  const g=ev.target.closest('[data-go]');if(g){const id=g.dataset.go;if(!st(id)){setPending(id);setTimeout(render,400)}return}
+  const tg=ev.target.closest('[data-toggle]');if(tg){const id=tg.dataset.toggle;if(st(id)==='applied')delete state[id];else{const e=data.events.find(x=>x.id===id);if(e)state[id]=snap(e)}if(pending===id)setPending('');save();render();return}
+  if(ev.target.closest('[data-dismiss]')){setPending('');render()}
+};
+$('list').addEventListener('click',onAct,true);$('toast').addEventListener('click',onAct);
+const back=()=>{if(document.visibilityState==='visible'){try{pending=localStorage.getItem(PKEY)||''}catch(e){}render();const c=pending&&document.getElementById('c-'+pending);if(c&&c.scrollIntoView)c.scrollIntoView({block:'center'})}};
+document.addEventListener('visibilitychange',back);window.addEventListener('pageshow',back);
+$('find').addEventListener('click',toggleFind);
 $('q').addEventListener('input',ev=>{query=ev.target.value.trim();render()});
 $('reload').addEventListener('click',load);
 meta();render();load();
