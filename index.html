@@ -84,6 +84,7 @@ h3{margin:0;font-size:19px;line-height:1.35}
 .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .go{font-size:15px;font-weight:700;color:var(--or);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
 .mini{font-size:14px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.warn{font-size:14px;font-weight:600;color:var(--red);background:var(--redbg);border-radius:12px;padding:10px 12px;margin:10px 0}
 .empty{padding:28px;text-align:center;color:var(--mute);background:var(--card);border-radius:18px}
 .dock{position:fixed;left:0;right:0;bottom:0;background:light-dark(rgba(255,255,255,.96),rgba(20,20,22,.96));border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .dock .in{max-width:760px;margin:0 auto;display:flex;gap:8px}
@@ -115,6 +116,8 @@ details li{margin:4px 0}
 <div class="list" id="list"></div>
 <p class="small" id="meta"></p>
 <p class="small">응모는 각 공식 페이지에서 직접 하고, 여기서는 표시만 해요. 표시는 이 기기 브라우저에만 저장돼요.</p>
+<p class="warn">⚠️ 당첨 안내라며 계좌·카드·인증번호를 묻거나 돈을 요구하면 사기예요. 기관 공식 누리집에서 당첨자 발표를 직접 확인하세요.</p>
+<p class="small" id="rule"></p>
 <details><summary>목록에서 뺀 이벤트</summary><ul id="exl"></ul></details>
 </main>
 <div class="dock"><div class="in">
@@ -142,7 +145,8 @@ details li{margin:4px 0}
    "why": "당첨 200명에 매주 다시 응모할 수 있음",
    "url": "https://www.gg.go.kr/cont/myggd_hot/user/event26.do",
    "verified": true,
-   "winnersN": 200
+   "winnersN": 200,
+   "source": "경기도청 누리집(gg.go.kr)"
   },
   {
    "id": "nps-initial-quiz-2026-12",
@@ -162,7 +166,8 @@ details li{margin:4px 0}
    "why": "1분이면 끝나는 초성 퀴즈, 당첨 60명",
    "url": "https://www.npsonair.kr/nps_event/4048",
    "verified": true,
-   "winnersN": 60
+   "winnersN": 60,
+   "source": "국민연금공단 공식 이벤트 페이지(npsonair.kr)"
   },
   {
    "id": "goodprice-survey-2026",
@@ -182,7 +187,8 @@ details li{margin:4px 0}
    "why": "당첨 100명 이상, 설문 5분",
    "url": "https://www.goodprice.go.kr/cmnt/boardInfo.do?bbsId=BBSCTT_00101&bbscttSn=68",
    "verified": true,
-   "winnersN": 103
+   "winnersN": 103,
+   "source": "착한가격업소 누리집(goodprice.go.kr)"
   },
   {
    "id": "mediastat-ox-2026-12",
@@ -202,7 +208,8 @@ details li{margin:4px 0}
    "why": "한 문제라 금방이지만 공식 페이지에 경품·인원이 안 나와 있음",
    "url": "https://mediastat.or.kr/kor/event/EventPage.html",
    "verified": true,
-   "winnersN": 0
+   "winnersN": 0,
+   "source": "방송통계포털(mediastat.or.kr)"
   },
   {
    "id": "sen-edu4all-2026",
@@ -222,7 +229,8 @@ details li{margin:4px 0}
    "why": "누구나 참여 가능하지만 경품·인원이 공식 페이지에 없음",
    "url": "https://campaign.daum-kg.net/edu4all",
    "verified": true,
-   "winnersN": 0
+   "winnersN": 0,
+   "source": "서울특별시교육청 보도 내용(기사로 확인)"
   },
   {
    "id": "seoul-history-books-2026-12",
@@ -242,28 +250,8 @@ details li{margin:4px 0}
    "why": "오늘 마감, 반려묘가 있을 때만 쓸모 있는 경품",
    "url": "https://mediahub.seoul.go.kr/missions/2000325",
    "verified": true,
-   "winnersN": 50
-  },
-  {
-   "id": "ex-yearend-insta-2026",
-   "title": "한국도로공사 2026 연말결산+F 인스타그램 이벤트",
-   "host": "한국도로공사",
-   "type": "sns",
-   "deadline": "2026-12-21",
-   "announce": "2026-12-24",
-   "announceNote": "정리 사이트 기준",
-   "prize": "음료·디저트 세트",
-   "prizeValue": 0,
-   "winners": "50명",
-   "how": "한국도로공사 인스타그램 팔로우, 기억에 남는 콘텐츠를 댓글로 남기고 프로필 링크의 구글 폼 제출.",
-   "asks": "구글 폼 항목 확인 못 함",
-   "rules": "확인 못 함",
-   "score": 55,
-   "why": "당첨 50명이지만 팔로우·댓글·폼 세 단계",
-   "url": null,
-   "verified": false,
-   "note": "인스타그램은 열어 볼 수 없어 정리 사이트 내용만 확인했어요. 응모 전 한국도로공사 공식 계정에서 글을 직접 찾아 확인하세요.",
-   "winnersN": 50
+   "winnersN": 50,
+   "source": "서울시 내 손안에 서울(mediahub.seoul.go.kr)"
   },
   {
    "id": "chest-idea-contest-2026",
@@ -284,7 +272,8 @@ details li{margin:4px 0}
    "url": "https://www.chest-contest.co.kr",
    "verified": true,
    "note": "공식 홈페이지는 열리지만 본문에 요강이 없어, 일정·시상은 공모전 정리 사이트와 신문 기사로 확인했어요.",
-   "winnersN": 7
+   "winnersN": 7,
+   "source": "사랑의열매 공모전 누리집"
   },
   {
    "id": "sangju-festival-idea-2027",
@@ -304,69 +293,8 @@ details li{margin:4px 0}
    "why": "상금 최고지만 30쪽 기획서와 발표 평가까지 있음",
    "url": "https://sangjufestival.com",
    "verified": true,
-   "winnersN": 3
-  },
-  {
-   "id": "rice-listening-2026",
-   "title": "2026 쌀력고사 듣기평가",
-   "host": "한국쌀산업연합회",
-   "type": "free",
-   "deadline": "2026-12-14",
-   "announce": "2026-12-17",
-   "announceNote": "당첨자에게 개별 발송",
-   "prize": "네이버페이 포인트 5,000원",
-   "prizeValue": 5000,
-   "winners": "1,000명",
-   "winnersN": 1000,
-   "how": "랩 광고 영상을 보며 4문항을 풀고 응모.",
-   "asks": "휴대전화 번호",
-   "score": 96,
-   "why": "당첨 1,000명으로 가장 많고 2분이면 끝남",
-   "url": "https://docs.google.com/forms/d/e/1FAIpQLScVgzYVYTmpSyla-bxb2UA_U5S-Ai56IBkhIax4LRGH6ChbVA/viewform",
-   "rules": "확인 못 함",
-   "verified": true
-  },
-  {
-   "id": "mois-ai-ox-2026-12",
-   "title": "AI 민주정부 OX 퀴즈",
-   "host": "행정안전부",
-   "type": "free",
-   "deadline": "2026-12-15",
-   "announce": "2026-12-16",
-   "prize": "네이버페이 1만원",
-   "prizeValue": 10000,
-   "winners": "30명",
-   "winnersN": 30,
-   "how": "OX 문제를 끝까지 풀고 연락처를 넣으면 추첨에 들어감.",
-   "asks": "휴대전화 번호",
-   "score": 70,
-   "why": "1분이면 끝나고 경품이 1만원",
-   "url": "https://smore.im/quiz/8VVNx5CyYO",
-   "note": "퀴즈 페이지에 주최 이름은 보이지 않아 붙여 주신 목록 기준으로 적었어요.",
-   "rules": "확인 못 함",
-   "announceNote": "확인 못 함",
-   "verified": true
-  },
-  {
-   "id": "mois-ai-match-2026-12",
-   "title": "AI 정부서비스 매칭 테스트",
-   "host": "행정안전부",
-   "type": "free",
-   "deadline": "2026-12-15",
-   "announce": "2026-12-16",
-   "prize": "네이버페이 1만원",
-   "prizeValue": 10000,
-   "winners": "30명",
-   "winnersN": 30,
-   "how": "6문항에 답하면 맞는 정부 서비스를 알려 주고 응모까지 끝남.",
-   "asks": "휴대전화 번호",
-   "score": 62,
-   "why": "3분이면 끝남",
-   "url": "https://smore.im/quiz/8Uy2HmTFsA",
-   "verified": false,
-   "note": "페이지에서 기간(12월 12일~15일)만 확인했고, 경품과 인원은 붙여 주신 목록 기준이에요.",
-   "rules": "확인 못 함",
-   "announceNote": "확인 못 함"
+   "winnersN": 3,
+   "source": "상주 축제 누리집"
   },
   {
    "id": "tax-tribunal-vote-2026",
@@ -388,7 +316,8 @@ details li{margin:4px 0}
    "note": "세정신문 기사로 확인했어요. 투표는 국무총리실 블로그 글에 걸린 네이버폼으로 해요.",
    "rules": "확인 못 함",
    "announce": null,
-   "url": null
+   "url": null,
+   "source": "국무총리실 공식 블로그(세정신문 기사로 확인)"
   },
   {
    "id": "busanport-top10-vote-2026",
@@ -410,7 +339,8 @@ details li{margin:4px 0}
    "note": "기사로 확인했어요. 투표 페이지는 부산항만공사 누리집에 있어요.",
    "rules": "확인 못 함",
    "announce": null,
-   "url": null
+   "url": null,
+   "source": "부산항만공사 누리집(뉴스타운 기사로 확인)"
   },
   {
    "id": "nia-webdrama-quiz-2026",
@@ -430,48 +360,8 @@ details li{margin:4px 0}
    "why": "경품 종류가 많지만 유튜브 구독이 필요함",
    "url": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=89edcef0c92c4cbda910063920487e2f",
    "rules": "확인 못 함",
-   "verified": true
-  },
-  {
-   "id": "kdca-health-quiz-2026-12",
-   "title": "이달의 건강소식 항생제 내성 예방 퀴즈",
-   "host": "질병관리청",
-   "type": "sns",
-   "deadline": "2026-12-18",
-   "announce": "2026-12-23",
-   "announceNote": "질병관리청 네이버 블로그",
-   "prize": "카페 기프티콘",
-   "prizeValue": 4500,
-   "winners": "30명",
-   "winnersN": 30,
-   "how": "질병관리청 SNS 채널 하나에 정답 댓글을 남기고 구글 폼에 정답과 계정명 제출.",
-   "asks": "이름, 연락처, SNS 계정명",
-   "score": 50,
-   "why": "SNS 댓글이 필요하고 인원이 적음",
-   "url": "https://docs.google.com/forms/d/e/1FAIpQLSe1uLWdZfwB4e_6uUElexhjLU9FeYZ-dAkWactQPxPp9JcsXg/viewform",
-   "rules": "확인 못 함",
-   "verified": true
-  },
-  {
-   "id": "daum-sse-campaign-2026",
-   "title": "쉽게 배우는 사회연대경제 캠페인",
-   "host": "행정안전부·다음",
-   "type": "free",
-   "deadline": "2026-12-20",
-   "prize": "치킨·피자·커피 기프티콘 등",
-   "prizeValue": 20000,
-   "winners": "총 360명",
-   "winnersN": 360,
-   "how": "능력고사, 유형 테스트, 퍼즐 콘텐츠에 참여하고 이름·연락처 입력.",
-   "asks": "이름, 연락처",
-   "score": 66,
-   "why": "콘텐츠별로 따로 추첨해 인원이 많음",
-   "url": "https://campaign.daum-kg.net/2026sse/",
-   "verified": false,
-   "note": "캠페인 페이지는 열어 봤지만 마감일과 경품은 적혀 있지 않아 이벤트 모음 글 기준으로 적었어요.",
-   "rules": "확인 못 함",
-   "announce": null,
-   "announceNote": "확인 못 함"
+   "verified": true,
+   "source": "AI디지털배움터 누리집(modu.go.kr)"
   },
   {
    "id": "nabo-fiscal-quiz-2026-12",
@@ -492,280 +382,8 @@ details li{margin:4px 0}
    "note": "마감일이 적혀 있지 않아 월말로 잡았어요.",
    "rules": "확인 못 함",
    "announce": null,
-   "verified": true
-  },
-  {
-   "id": "goesan-sns-vote-2026",
-   "title": "괴산군 SNS 최고 콘텐츠 투표",
-   "host": "괴산군",
-   "type": "free",
-   "deadline": "2026-12-14",
-   "announce": null,
-   "prize": "모바일 기프티콘 5천원",
-   "prizeValue": 5000,
-   "winners": "100명",
-   "winnersN": 100,
-   "how": "후보 콘텐츠 4개 중 1개를 고르면 끝.",
-   "asks": "SNS 아이디나 이메일",
-   "score": 58,
-   "why": "1분이면 끝남",
-   "verified": false,
-   "note": "붙여 주신 목록 기준이에요. 응모 폼이 네이버폼 등이라 제가 공식 글을 직접 열어 보지 못했어요. 링크는 붙여 주신 글에 있어요.",
-   "rules": "확인 못 함",
-   "announceNote": "확인 못 함",
-   "url": null
-  },
-  {
-   "id": "foodtrace-quiz-2026-12",
-   "title": "식품이력 퀴즈 이력제품 찾아보자",
-   "host": "식품안전정보원",
-   "type": "free",
-   "deadline": "2026-12-14",
-   "announce": "2026-12-18",
-   "prize": "아이스 아메리카노",
-   "prizeValue": 4500,
-   "winners": "100명",
-   "winnersN": 100,
-   "how": "힌트 링크에서 이력번호를 확인해 보기 하나를 고름.",
-   "asks": "이름, 연락처",
-   "score": 56,
-   "why": "1분이면 끝남",
-   "verified": false,
-   "note": "붙여 주신 목록 기준이에요. 응모 폼이 네이버폼 등이라 제가 공식 글을 직접 열어 보지 못했어요. 링크는 붙여 주신 글에 있어요.",
-   "rules": "확인 못 함",
-   "announceNote": "",
-   "url": null
-  },
-  {
-   "id": "koddi-awareness-2026",
-   "title": "한국장애인개발원 인지도 설문",
-   "host": "한국장애인개발원",
-   "type": "free",
-   "deadline": "2026-12-14",
-   "announce": null,
-   "prize": "배달의민족 1만원",
-   "prizeValue": 10000,
-   "winners": "50명",
-   "winnersN": 50,
-   "how": "16문항 인지도 설문. 만 14세 이상.",
-   "asks": "확인 못 함",
-   "score": 48,
-   "why": "5분이면 끝남",
-   "verified": false,
-   "note": "붙여 주신 목록 기준이에요. 응모 폼이 네이버폼 등이라 제가 공식 글을 직접 열어 보지 못했어요. 링크는 붙여 주신 글에 있어요.",
-   "rules": "확인 못 함",
-   "announceNote": "확인 못 함",
-   "url": null
-  },
-  {
-   "id": "time-etf-pension-2026",
-   "title": "TIME ETF 연금 투자 고민 털어놓기",
-   "host": "타임폴리오자산운용",
-   "type": "free",
-   "deadline": "2026-12-15",
-   "announce": "2026-12-28",
-   "prize": "투썸플레이스 아메리카노",
-   "prizeValue": 4500,
-   "winners": "200명",
-   "winnersN": 200,
-   "how": "연금 고민 유형을 고르고 궁금한 점 한 줄 남기기.",
-   "asks": "이름, 연락처",
-   "score": 50,
-   "why": "200명 추첨",
-   "verified": false,
-   "note": "붙여 주신 목록 기준이에요. 응모 폼이 네이버폼 등이라 제가 공식 글을 직접 열어 보지 못했어요. 링크는 붙여 주신 글에 있어요.",
-   "rules": "확인 못 함",
-   "announceNote": "",
-   "url": null
-  },
-  {
-   "id": "gyeyang-tour-survey-2026",
-   "title": "함께 만드는 계양 관광 설문",
-   "host": "인천 계양구",
-   "type": "free",
-   "deadline": "2026-12-16",
-   "announce": null,
-   "prize": "네이버페이 1만원 100명, 투썸 아메리카노 200명",
-   "prizeValue": 10000,
-   "winners": "총 300명",
-   "winnersN": 300,
-   "how": "관광 퀴즈 6문항과 설문 21문항, 10분 정도.",
-   "asks": "확인 못 함",
-   "score": 54,
-   "why": "합쳐서 300명 추첨",
-   "verified": false,
-   "note": "붙여 주신 목록 기준이에요. 응모 폼이 네이버폼 등이라 제가 공식 글을 직접 열어 보지 못했어요. 링크는 붙여 주신 글에 있어요.",
-   "rules": "확인 못 함",
-   "announceNote": "확인 못 함",
-   "url": null
-  },
-  {
-   "id": "tp-pr-survey-2026",
-   "title": "사학연금 홍보성과측정 설문조사",
-   "host": "사학연금공단",
-   "type": "free",
-   "deadline": "2026-12-16",
-   "announce": "2026-12-22",
-   "prize": "투썸 아이스 아메리카노",
-   "prizeValue": 4500,
-   "winners": "300명",
-   "winnersN": 300,
-   "how": "홍보 채널 인지도와 접촉 빈도를 1~5점으로 답함. 교직원이 아니어도 됨.",
-   "asks": "이름, 연락처",
-   "score": 56,
-   "why": "300명 추첨에 4분이면 끝남",
-   "verified": false,
-   "note": "붙여 주신 목록 기준이에요. 응모 폼이 네이버폼 등이라 제가 공식 글을 직접 열어 보지 못했어요. 링크는 붙여 주신 글에 있어요.",
-   "rules": "확인 못 함",
-   "announceNote": "",
-   "url": null
-  },
-  {
-   "id": "daegu-donggu-sns-2026",
-   "title": "대구 동구 SNS 만족도 조사",
-   "host": "대구 동구",
-   "type": "free",
-   "deadline": "2026-12-16",
-   "announce": "2026-12-17",
-   "prize": "스타벅스 커피",
-   "prizeValue": 4500,
-   "winners": "100명",
-   "winnersN": 100,
-   "how": "이용 채널과 만족도를 고르고 바라는 점을 적음. 19문항.",
-   "asks": "확인 못 함",
-   "score": 46,
-   "why": "100명 추첨",
-   "verified": false,
-   "note": "붙여 주신 목록 기준이에요. 응모 폼이 네이버폼 등이라 제가 공식 글을 직접 열어 보지 못했어요. 링크는 붙여 주신 글에 있어요.",
-   "rules": "확인 못 함",
-   "announceNote": "",
-   "url": null
-  },
-  {
-   "id": "kiet-web-survey-2026",
-   "title": "산업연구원 홈페이지 만족도 조사",
-   "host": "산업연구원",
-   "type": "free",
-   "deadline": "2026-12-16",
-   "announce": "2026-12-18",
-   "prize": "음료 모바일쿠폰",
-   "prizeValue": 4500,
-   "winners": "50명",
-   "winnersN": 50,
-   "how": "11문항 설문. 뉴스레터 문항이 필수라 이메일을 적어야 넘어감.",
-   "asks": "연락처, 직업군, 이메일",
-   "score": 38,
-   "why": "5분이면 끝나지만 이메일 필요",
-   "verified": false,
-   "note": "붙여 주신 목록 기준이에요. 응모 폼이 네이버폼 등이라 제가 공식 글을 직접 열어 보지 못했어요. 링크는 붙여 주신 글에 있어요.",
-   "rules": "확인 못 함",
-   "announceNote": "",
-   "url": null
-  },
-  {
-   "id": "hf-regulation-survey-2026",
-   "title": "한국주택금융공사 규제개선 만족도 조사",
-   "host": "한국주택금융공사",
-   "type": "free",
-   "deadline": "2026-12-17",
-   "announce": null,
-   "prize": "편의점 모바일상품권 3천원",
-   "prizeValue": 3000,
-   "winners": "300명",
-   "winnersN": 300,
-   "how": "규제개선 사례 다섯 개 중 가장 도움이 된 것을 고름. 2분.",
-   "asks": "확인 못 함",
-   "score": 54,
-   "why": "300명 추첨에 2분이면 끝남",
-   "verified": false,
-   "note": "폼 제목은 확인했지만 마감일과 경품은 붙여 주신 목록 기준이에요.",
-   "rules": "확인 못 함",
-   "announceNote": "확인 못 함",
-   "url": "https://bizformplus.kakao.com/?formId=MA-5408"
-  },
-  {
-   "id": "yangpyeong-pr-survey-2026",
-   "title": "양평군 군정홍보 선호도 조사",
-   "host": "양평군",
-   "type": "free",
-   "deadline": "2026-12-18",
-   "announce": null,
-   "prize": "편의점 상품권 1만원",
-   "prizeValue": 10000,
-   "winners": "200명",
-   "winnersN": 200,
-   "how": "거주 지역과 연령대를 고르고 홍보 채널 문항에 답함.",
-   "asks": "확인 못 함",
-   "score": 54,
-   "why": "1만원 200명",
-   "verified": false,
-   "note": "붙여 주신 목록 기준이에요. 응모 폼이 네이버폼 등이라 제가 공식 글을 직접 열어 보지 못했어요. 링크는 붙여 주신 글에 있어요.",
-   "rules": "확인 못 함",
-   "announceNote": "확인 못 함",
-   "url": null
-  },
-  {
-   "id": "sunsin-speech-2026",
-   "title": "순신의 동작에 한마디",
-   "host": "확인 못 함",
-   "type": "free",
-   "deadline": "2026-12-20",
-   "announce": null,
-   "prize": "투썸 아메리카노",
-   "prizeValue": 4500,
-   "winners": "500명",
-   "winnersN": 500,
-   "how": "6개 동작 중 하나를 고르고 말풍선 문구를 적음.",
-   "asks": "이름, 연락처",
-   "score": 58,
-   "why": "당첨 500명으로 많음",
-   "verified": false,
-   "note": "붙여 주신 목록 기준이에요. 응모 폼이 네이버폼 등이라 제가 공식 글을 직접 열어 보지 못했어요. 링크는 붙여 주신 글에 있어요. 이 이벤트는 AI 자동 응모를 금지한다고 적혀 있어요.",
-   "rules": "확인 못 함",
-   "announceNote": "확인 못 함",
-   "url": null
-  },
-  {
-   "id": "mogef-web-survey-2026",
-   "title": "성평등가족부 누리집 만족도 조사",
-   "host": "성평등가족부",
-   "type": "free",
-   "deadline": "2026-12-20",
-   "announce": "2026-12-24",
-   "prize": "커피·제과 상품권 1만원",
-   "prizeValue": 10000,
-   "winners": "300명",
-   "winnersN": 300,
-   "how": "13문항 만족도 조사. 개선 바라는 점 칸을 비우면 제출이 안 됨.",
-   "asks": "확인 못 함",
-   "score": 56,
-   "why": "1만원 300명",
-   "verified": false,
-   "note": "붙여 주신 목록 기준이에요. 응모 폼이 네이버폼 등이라 제가 공식 글을 직접 열어 보지 못했어요. 링크는 붙여 주신 글에 있어요.",
-   "rules": "확인 못 함",
-   "announceNote": "",
-   "url": null
-  },
-  {
-   "id": "trade-monthly-quiz-2026-12",
-   "title": "월간 통상 12월 퀴즈",
-   "host": "월간 통상",
-   "type": "free",
-   "deadline": "2026-12-31",
-   "announce": null,
-   "prize": "커피 기프티콘",
-   "prizeValue": 4500,
-   "winners": "10명",
-   "winnersN": 10,
-   "how": "가로세로 낱말 퍼즐 답 2개와 4지선다 1문제.",
-   "asks": "이름, 휴대전화 번호",
-   "score": 23,
-   "why": "기간이 길지만 인원이 적음",
-   "verified": false,
-   "note": "붙여 주신 목록 기준이에요. 응모 폼이 네이버폼 등이라 제가 공식 글을 직접 열어 보지 못했어요. 링크는 붙여 주신 글에 있어요.",
-   "rules": "확인 못 함",
-   "announceNote": "확인 못 함",
-   "url": null
+   "verified": true,
+   "source": "국회예산정책처 누리집(nabo.go.kr)"
   }
  ],
  "excluded": [
@@ -820,8 +438,85 @@ details li{margin:4px 0}
   {
    "title": "충청북도 C-투어버스 퀴즈, 동학농민혁명기념재단 소식지 퀴즈",
    "why": "공식 공지를 찾지 못함(다음 갱신 때 다시 찾기)"
+  },
+  {
+   "title": "한국도로공사 인스타그램 이벤트",
+   "why": "공식 게시글을 직접 열어 보지 못함"
+  },
+  {
+   "title": "2026 쌀력고사 듣기평가",
+   "why": "구글 폼은 열렸지만 연합회 공식 공지에서 걸린 링크인지 확인 못 함"
+  },
+  {
+   "title": "AI 민주정부 OX 퀴즈",
+   "why": "스모어 퀴즈만 있고 행정안전부 공식 공지를 찾지 못함"
+  },
+  {
+   "title": "AI 정부서비스 매칭 테스트",
+   "why": "스모어 퀴즈만 있고 행정안전부 공식 공지를 찾지 못함"
+  },
+  {
+   "title": "질병관리청 건강소식 퀴즈",
+   "why": "구글 폼은 열렸지만 공식 공지에서 걸린 링크인지 확인 못 함"
+  },
+  {
+   "title": "사회연대경제 캠페인",
+   "why": "행정안전부 공식 공지를 찾지 못하고 마감·경품도 페이지에 없음"
+  },
+  {
+   "title": "괴산군 SNS 최고 콘텐츠 투표",
+   "why": "붙여 주신 목록에만 있고 기관 공식 공지나 공지에 걸린 폼을 제가 열어 보지 못함"
+  },
+  {
+   "title": "식품이력 퀴즈 이력제품 찾아보자",
+   "why": "붙여 주신 목록에만 있고 기관 공식 공지나 공지에 걸린 폼을 제가 열어 보지 못함"
+  },
+  {
+   "title": "한국장애인개발원 인지도 설문",
+   "why": "붙여 주신 목록에만 있고 기관 공식 공지나 공지에 걸린 폼을 제가 열어 보지 못함"
+  },
+  {
+   "title": "TIME ETF 연금 투자 고민 털어놓기",
+   "why": "붙여 주신 목록에만 있고 기관 공식 공지나 공지에 걸린 폼을 제가 열어 보지 못함"
+  },
+  {
+   "title": "함께 만드는 계양 관광 설문",
+   "why": "붙여 주신 목록에만 있고 기관 공식 공지나 공지에 걸린 폼을 제가 열어 보지 못함"
+  },
+  {
+   "title": "사학연금 홍보성과측정 설문조사",
+   "why": "붙여 주신 목록에만 있고 기관 공식 공지나 공지에 걸린 폼을 제가 열어 보지 못함"
+  },
+  {
+   "title": "대구 동구 SNS 만족도 조사",
+   "why": "붙여 주신 목록에만 있고 기관 공식 공지나 공지에 걸린 폼을 제가 열어 보지 못함"
+  },
+  {
+   "title": "산업연구원 홈페이지 만족도 조사",
+   "why": "붙여 주신 목록에만 있고 기관 공식 공지나 공지에 걸린 폼을 제가 열어 보지 못함"
+  },
+  {
+   "title": "한국주택금융공사 규제개선 만족도 조사",
+   "why": "붙여 주신 목록에만 있고 기관 공식 공지나 공지에 걸린 폼을 제가 열어 보지 못함"
+  },
+  {
+   "title": "양평군 군정홍보 선호도 조사",
+   "why": "붙여 주신 목록에만 있고 기관 공식 공지나 공지에 걸린 폼을 제가 열어 보지 못함"
+  },
+  {
+   "title": "순신의 동작에 한마디",
+   "why": "붙여 주신 목록에만 있고 기관 공식 공지나 공지에 걸린 폼을 제가 열어 보지 못함"
+  },
+  {
+   "title": "성평등가족부 누리집 만족도 조사",
+   "why": "붙여 주신 목록에만 있고 기관 공식 공지나 공지에 걸린 폼을 제가 열어 보지 못함"
+  },
+  {
+   "title": "월간 통상 12월 퀴즈",
+   "why": "붙여 주신 목록에만 있고 기관 공식 공지나 공지에 걸린 폼을 제가 열어 보지 못함"
   }
- ]
+ ],
+ "rule": "기관 공식 누리집이나 공식 계정 공지에서 시작한 이벤트만 넣어요. 네이버폼·구글폼·스모어·카카오 비즈폼은 공식 공지에 직접 걸린 것만. 계좌·카드·주민번호 전체·인증번호·비밀번호·입금을 요구하거나, 기관을 흉내 낸 주소, 출처 없는 단축 링크는 피싱 의심으로 빼요."
 }</script>
 <script>
 {
@@ -898,7 +593,7 @@ function card(e){
   <div class="prize">🎁 ${prize}${win}</div>
   <div class="how">${esc(e.how)}</div>
   <div class="meta"><span>마감 ${md(e.deadline)}</span><span>발표 ${ann}</span><span>입력 ${unk(e.asks)?'확인 못 함':esc(e.asks)}</span></div>
-  <div class="note">추천 이유: ${esc(e.why)}</div>
+  ${e.source?`<div class="note">공식 출처: ${esc(e.source)}</div>`:''}<div class="note">추천 이유: ${esc(e.why)}</div>
   ${e.note?`<div class="note">${esc(e.note)}</div>`:''}
   <div class="foot">${e.url?`<a class="go" href="${esc(e.url)}" target="_blank" rel="noopener">공식 페이지에서 응모 →</a>`:(e.src?'':'<span class="unk">공식 링크 없음</span>')}${e.src?`<a class="go" href="${esc(e.src)}" target="_blank" rel="noopener">기사 보기 →</a>`:''}${act}</div></div></article>`;
 }
@@ -926,7 +621,7 @@ function render(){
 }
 function meta(){
   $('meta').textContent=`이벤트 정보 확인일 ${data.checked}. 마감·경품은 바뀔 수 있으니 응모 전에 공식 페이지를 한 번 더 보세요.`;
-  $('exl').innerHTML=(data.excluded||[]).map(x=>`<li><b>${esc(x.title)}</b>: ${esc(x.why)}</li>`).join('');
+  $('rule').textContent=data.rule?'넣는 기준: '+data.rule:'';$('exl').innerHTML=(data.excluded||[]).map(x=>`<li><b>${esc(x.title)}</b>: ${esc(x.why)}</li>`).join('');
 }
 function load(){return fetch('events.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.events)){data=j;meta();render()}}).catch(()=>{})}
 const toggleFind=()=>{$('q').hidden=!$('q').hidden;if(!$('q').hidden)$('q').focus();else{query='';$('q').value='';render()}};

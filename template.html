@@ -84,6 +84,7 @@ h3{margin:0;font-size:19px;line-height:1.35}
 .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .go{font-size:15px;font-weight:700;color:var(--or);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
 .mini{font-size:14px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.warn{font-size:14px;font-weight:600;color:var(--red);background:var(--redbg);border-radius:12px;padding:10px 12px;margin:10px 0}
 .empty{padding:28px;text-align:center;color:var(--mute);background:var(--card);border-radius:18px}
 .dock{position:fixed;left:0;right:0;bottom:0;background:light-dark(rgba(255,255,255,.96),rgba(20,20,22,.96));border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .dock .in{max-width:760px;margin:0 auto;display:flex;gap:8px}
@@ -115,6 +116,8 @@ details li{margin:4px 0}
 <div class="list" id="list"></div>
 <p class="small" id="meta"></p>
 <p class="small">응모는 각 공식 페이지에서 직접 하고, 여기서는 표시만 해요. 표시는 이 기기 브라우저에만 저장돼요.</p>
+<p class="warn">⚠️ 당첨 안내라며 계좌·카드·인증번호를 묻거나 돈을 요구하면 사기예요. 기관 공식 누리집에서 당첨자 발표를 직접 확인하세요.</p>
+<p class="small" id="rule"></p>
 <details><summary>목록에서 뺀 이벤트</summary><ul id="exl"></ul></details>
 </main>
 <div class="dock"><div class="in">
@@ -197,7 +200,7 @@ function card(e){
   <div class="prize">🎁 ${prize}${win}</div>
   <div class="how">${esc(e.how)}</div>
   <div class="meta"><span>마감 ${md(e.deadline)}</span><span>발표 ${ann}</span><span>입력 ${unk(e.asks)?'확인 못 함':esc(e.asks)}</span></div>
-  <div class="note">추천 이유: ${esc(e.why)}</div>
+  ${e.source?`<div class="note">공식 출처: ${esc(e.source)}</div>`:''}<div class="note">추천 이유: ${esc(e.why)}</div>
   ${e.note?`<div class="note">${esc(e.note)}</div>`:''}
   <div class="foot">${e.url?`<a class="go" href="${esc(e.url)}" target="_blank" rel="noopener">공식 페이지에서 응모 →</a>`:(e.src?'':'<span class="unk">공식 링크 없음</span>')}${e.src?`<a class="go" href="${esc(e.src)}" target="_blank" rel="noopener">기사 보기 →</a>`:''}${act}</div></div></article>`;
 }
@@ -225,7 +228,7 @@ function render(){
 }
 function meta(){
   $('meta').textContent=`이벤트 정보 확인일 ${data.checked}. 마감·경품은 바뀔 수 있으니 응모 전에 공식 페이지를 한 번 더 보세요.`;
-  $('exl').innerHTML=(data.excluded||[]).map(x=>`<li><b>${esc(x.title)}</b>: ${esc(x.why)}</li>`).join('');
+  $('rule').textContent=data.rule?'넣는 기준: '+data.rule:'';$('exl').innerHTML=(data.excluded||[]).map(x=>`<li><b>${esc(x.title)}</b>: ${esc(x.why)}</li>`).join('');
 }
 function load(){return fetch('events.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.events)){data=j;meta();render()}}).catch(()=>{})}
 const toggleFind=()=>{$('q').hidden=!$('q').hidden;if(!$('q').hidden)$('q').focus();else{query='';$('q').value='';render()}};
