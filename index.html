@@ -68,6 +68,11 @@ h3 a{color:inherit;text-decoration:none}
 .doneBtn{min-height:48px;padding:0 16px;border-radius:14px;border:1.5px solid var(--green);background:var(--card);color:var(--green);font-weight:700;font-size:16px;cursor:pointer}
 .doneBtn[aria-pressed="true"]{background:var(--green);color:#fff}
 .sub2{font-size:14px;color:var(--mute);text-decoration:underline;min-height:32px;display:inline-flex;align-items:center}
+.ans{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bluebg);color:var(--ink);font-size:16px}
+.ans b{color:var(--blue);font-size:18px}
+.ans small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.ans.unk2{background:var(--line);color:var(--mute)}
+.ans.no{background:var(--redbg);color:var(--red);font-weight:700}
 .b.paste{background:light-dark(#fff3cd,#3d3315);color:var(--amber)}
 .ask{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--warm);border:1.5px dashed var(--or);border-radius:12px;padding:10px 12px;font-weight:600;margin-top:10px}
 .toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:736px;margin:0 auto;background:var(--card);border:2px solid var(--or);border-radius:16px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;z-index:5}
@@ -144,7 +149,10 @@ details li{margin:4px 0}
    "verified": true,
    "winnersN": 60,
    "source": "국민연금공단 공식 이벤트 페이지(npsonair.kr)",
-   "form": "https://naver.me/GDQSfA7b"
+   "form": "https://naver.me/GDQSfA7b",
+   "quiz": true,
+   "answer": "온에어",
+   "answerSource": "국민연금 온에어 누리집 이름(npsonair.kr 제목·로고)"
   },
   {
    "id": "goodprice-survey-2026",
@@ -188,7 +196,10 @@ details li{margin:4px 0}
    "verified": true,
    "winnersN": 0,
    "source": "방송통계포털(mediastat.or.kr)",
-   "form": "https://mediastat.or.kr/kor/event/EventPage.html"
+   "form": "https://mediastat.or.kr/kor/event/EventPage.html",
+   "quiz": true,
+   "answer": "O (2024년 방송프로그램 수출 6억 1,158만 달러 > 수입 7,418만 달러)",
+   "answerSource": "방송미디어통신위원회 2024년 방송산업 실태조사 보도자료"
   },
   {
    "id": "sen-edu4all-2026",
@@ -278,7 +289,10 @@ details li{margin:4px 0}
    "announce": null,
    "verified": true,
    "source": "국회예산정책처 누리집(nabo.go.kr)",
-   "form": "https://nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020"
+   "form": "https://nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020",
+   "quiz": true,
+   "answer": "",
+   "answerNote": "문항 못 봄(퀴즈 화면이 제 쪽에서 안 보여요)"
   },
   {
    "id": "rice-listening-2026",
@@ -300,7 +314,10 @@ details li{margin:4px 0}
    "verified": false,
    "pasted": true,
    "form": "https://docs.google.com/forms/d/e/1FAIpQLScVgzYVYTmpSyla-bxb2UA_U5S-Ai56IBkhIax4LRGH6ChbVA/viewform",
-   "source": "붙여 주신 목록(기관 공식 공지는 못 찾음)"
+   "source": "붙여 주신 목록(기관 공식 공지는 못 찾음)",
+   "quiz": true,
+   "answer": "",
+   "answerNote": "문항 못 봄(영상을 보고 푸는 문제예요)"
   },
   {
    "id": "mois-ai-ox-2026-12",
@@ -323,7 +340,10 @@ details li{margin:4px 0}
    "verified": false,
    "pasted": true,
    "form": "https://smore.im/quiz/8VVNx5CyYO",
-   "source": "붙여 주신 목록(기관 공식 공지는 못 찾음)"
+   "source": "붙여 주신 목록(기관 공식 공지는 못 찾음)",
+   "quiz": true,
+   "answer": "",
+   "answerNote": "문항 못 봄(스모어 화면이 제 쪽에서 안 열려요)"
   },
   {
    "id": "mois-ai-match-2026-12",
@@ -589,6 +609,12 @@ function chips(){
   const money=waiting.reduce((a,x)=>a+(x.prizeValue||0),0);
   $('strip').innerHTML=`🏆 공모전<b>${open.filter(e=>e.type==='contest').length}건</b> · 🎁 무인증<b>${open.filter(e=>e.type==='free').length}건</b> · 💰 발표 대기<b>${waiting.length}건${money?' ≈'+won(money):''}</b>`;
 }
+function ansBox(e){
+  if(e.noAI)return '<div class="ans no">⚠️ AI 사용 금지 조항 있음 · 답은 직접 풀어 주세요</div>';
+  if(!e.quiz)return '';
+  if(e.answer)return `<div class="ans">💡 답: <b>${esc(e.answer)}</b>${e.answerSource?`<small>근거: ${esc(e.answerSource)}</small>`:''}</div>`;
+  return `<div class="ans unk2">💡 답: ${esc(e.answerNote||'답 확인 못 함')}</div>`;
+}
 function card(e){
   const d=days(e.deadline),s=st(e.id);
   const go=goUrl(e);
@@ -616,6 +642,7 @@ function card(e){
   <div class="meta"><span>마감 ${md(e.deadline)}</span><span>발표 ${ann}</span><span>입력 ${unk(e.asks)?'확인 못 함':esc(e.asks)}</span></div>
   ${e.source?`<div class="note">공식 출처: ${esc(e.source)}</div>`:''}<div class="note">추천 이유: ${esc(e.why)}</div>
   ${e.note?`<div class="note">${esc(e.note)}</div>`:''}
+  ${ansBox(e)}
   <div class="foot">${mainBtn}${doneBtn}${after}</div>
   ${links?`<div class="foot">${links}</div>`:''}${ask}</div></article>`;
 }

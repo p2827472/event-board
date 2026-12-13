@@ -21,7 +21,10 @@
    "verified": true,
    "winnersN": 60,
    "source": "국민연금공단 공식 이벤트 페이지(npsonair.kr)",
-   "form": "https://naver.me/GDQSfA7b"
+   "form": "https://naver.me/GDQSfA7b",
+   "quiz": true,
+   "answer": "온에어",
+   "answerSource": "국민연금 온에어 누리집 이름(npsonair.kr 제목·로고)"
   },
   {
    "id": "goodprice-survey-2026",
@@ -65,7 +68,10 @@
    "verified": true,
    "winnersN": 0,
    "source": "방송통계포털(mediastat.or.kr)",
-   "form": "https://mediastat.or.kr/kor/event/EventPage.html"
+   "form": "https://mediastat.or.kr/kor/event/EventPage.html",
+   "quiz": true,
+   "answer": "O (2024년 방송프로그램 수출 6억 1,158만 달러 > 수입 7,418만 달러)",
+   "answerSource": "방송미디어통신위원회 2024년 방송산업 실태조사 보도자료"
   },
   {
    "id": "sen-edu4all-2026",
@@ -155,7 +161,10 @@
    "announce": null,
    "verified": true,
    "source": "국회예산정책처 누리집(nabo.go.kr)",
-   "form": "https://nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020"
+   "form": "https://nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020",
+   "quiz": true,
+   "answer": "",
+   "answerNote": "문항 못 봄(퀴즈 화면이 제 쪽에서 안 보여요)"
   },
   {
    "id": "rice-listening-2026",
@@ -177,7 +186,10 @@
    "verified": false,
    "pasted": true,
    "form": "https://docs.google.com/forms/d/e/1FAIpQLScVgzYVYTmpSyla-bxb2UA_U5S-Ai56IBkhIax4LRGH6ChbVA/viewform",
-   "source": "붙여 주신 목록(기관 공식 공지는 못 찾음)"
+   "source": "붙여 주신 목록(기관 공식 공지는 못 찾음)",
+   "quiz": true,
+   "answer": "",
+   "answerNote": "문항 못 봄(영상을 보고 푸는 문제예요)"
   },
   {
    "id": "mois-ai-ox-2026-12",
@@ -200,7 +212,10 @@
    "verified": false,
    "pasted": true,
    "form": "https://smore.im/quiz/8VVNx5CyYO",
-   "source": "붙여 주신 목록(기관 공식 공지는 못 찾음)"
+   "source": "붙여 주신 목록(기관 공식 공지는 못 찾음)",
+   "quiz": true,
+   "answer": "",
+   "answerNote": "문항 못 봄(스모어 화면이 제 쪽에서 안 열려요)"
   },
   {
    "id": "mois-ai-match-2026-12",
