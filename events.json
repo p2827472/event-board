@@ -46,6 +46,78 @@
       "verified": true,
       "note": "검증: 응모 화면·공식 공지 직접 확인(2026-12-14)",
       "winnersN": 12
+    },
+    {
+      "id": "nps-initial-quiz-2026-12",
+      "title": "국민연금 새 단장 기념 초성 퀴즈",
+      "host": "국민연금공단",
+      "type": "free",
+      "deadline": "2026-12-17",
+      "announce": null,
+      "announceNote": "경품은 12월 중 발송 예정",
+      "prize": "다이소 모바일 금액권 5,000원",
+      "prizeValue": 5000,
+      "winners": "60명",
+      "how": "홈페이지에서 새 이름을 확인하고 초성 정답을 네이버 폼으로 제출. 1인 1회.",
+      "asks": "연락처",
+      "rules": "중복·부정 참여는 추첨 제외",
+      "score": 84,
+      "why": "1분이면 끝나는 초성 퀴즈, 당첨 60명",
+      "url": "https://www.npsonair.kr/nps_event/4048",
+      "verified": true,
+      "winnersN": 60,
+      "source": "국민연금공단 공식 이벤트 페이지(npsonair.kr)",
+      "form": "https://naver.me/GDQSfA7b",
+      "quiz": true,
+      "answer": "온에어",
+      "answerSource": "국민연금 온에어 누리집 이름(npsonair.kr 제목·로고)",
+      "note": "응모: 네이버 폼(휴대폰에서 열림). 검증: 공식 공지 직접 확인(2026-12-14)"
+    },
+    {
+      "id": "donghak-newsletter-survey-2026-12",
+      "title": "소식지 『녹두꽃』 만족도 조사 이벤트",
+      "host": "동학농민혁명기념재단",
+      "type": "free",
+      "deadline": "2026-12-25",
+      "announce": null,
+      "announceNote": "당첨자에게 개별 연락",
+      "prize": "맘스터치 싸이버거 세트",
+      "prizeValue": 7000,
+      "winners": "15명",
+      "winnersN": 15,
+      "how": "소식지 만족도 설문에 답하고 경품 추첨에 응모.",
+      "asks": "이름, 전화번호",
+      "score": 60,
+      "why": "설문만 하면 되고 마감까지 여유 있음(전북 정읍 재단)",
+      "url": "https://www.1894.or.kr/main/?menu=118&mode=view&no=1537",
+      "form": "https://naver.me/GrgKtzdz",
+      "source": "동학농민혁명기념재단 누리집 공지(12월 1일)",
+      "rules": "확인 못 함",
+      "verified": true,
+      "note": "응모: 네이버 폼(휴대폰에서 열림). 검증: 공식 공지 직접 확인(2026-12-14)"
+    },
+    {
+      "id": "mpm-first-sentence-2026",
+      "title": "우리가 쓰는 국민추천제 첫 문장! 홍보 문구 공모",
+      "host": "인사혁신처",
+      "type": "contest",
+      "deadline": "2026-12-31",
+      "announce": null,
+      "announceNote": "공고 기준 추후 발표",
+      "prize": "최우수 2명 각 10만 원 상당, 우수 3명 각 5만 원 상당, 참여자 165명 커피 쿠폰",
+      "prizeValue": 100000,
+      "winners": "170명 (최우수 2, 우수 3, 참여상 165)",
+      "winnersN": 170,
+      "how": "국민추천제 홍보 대표 문구(20자 안팎), 부가 문구, 제안 이유를 네이버폼으로 제출.",
+      "asks": "이름, 전화번호, 문구",
+      "score": 70,
+      "why": "짧은 문구 하나면 되고 참여상만 165명이라 당첨 가능성이 높음",
+      "url": "https://modu.go.kr/front/epilogue/epilogueBbsViewPage.do?bbs_id=b90925b6921b4beab276cb8f93fa2466",
+      "form": "https://naver.me/GprML2S8",
+      "source": "행정안전부 모두의 광장 공지(인사혁신처)",
+      "rules": "확인 못 함",
+      "verified": true,
+      "note": "응모: 네이버 폼(휴대폰에서 열림). 폼 주소는 공식 공지에 걸린 주소예요."
     }
   ],
   "excluded": [
@@ -206,10 +278,6 @@
       "why": "정리 사이트에만 있고 실제 응모 화면 주소를 못 찾아 뺌"
     },
     {
-      "title": "국민연금 새 단장 기념 초성 퀴즈",
-      "why": "2026-12-14 검증에서 내림: 응모 네이버 폼이 이 환경에서 열리지 않아 직접 확인 못 함"
-    },
-    {
       "title": "방송통계포털 12월 OX 퀴즈",
       "why": "2026-12-14 검증에서 내림: 공식 페이지에 경품·당첨 인원이 없음"
     },
@@ -244,14 +312,6 @@
     {
       "title": "한국주택금융공사 규제개선 만족도 조사",
       "why": "2026-12-14 검증에서 내림: 응모 폼이 카카오 로그인을 요구하고 공식 공지를 찾지 못함"
-    },
-    {
-      "title": "소식지 『녹두꽃』 만족도 조사 이벤트",
-      "why": "2026-12-14 검증에서 내림: 응모 네이버 폼이 이 환경에서 열리지 않아 직접 확인 못 함"
-    },
-    {
-      "title": "우리가 쓰는 국민추천제 첫 문장! 홍보 문구 공모",
-      "why": "2026-12-14 검증에서 내림: 응모 네이버 폼이 이 환경에서 열리지 않아 직접 확인 못 함"
     },
     {
       "title": "2026 국가시범도시 AI 아이디어·기술 공모전 (아이디어 부문)",
