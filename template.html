@@ -110,7 +110,7 @@ details li{margin:4px 0}
 <div class="cap" id="cap"></div>
 <div class="types" id="types" role="group" aria-label="유형"></div>
 <div class="sort" role="group" aria-label="정렬">정렬
-<button class="s" data-s="score">추천순</button><button class="s" data-s="prize">상금순</button><button class="s" data-s="deadline">마감임박순</button></div>
+<button class="s" data-s="deadline">마감임박순</button><button class="s" data-s="score">추천순</button><button class="s" data-s="prize">상금순</button></div>
 <div class="strip" id="strip"></div>
 <div class="list" id="list"></div>
 <p class="small" id="meta"></p>
@@ -127,14 +127,14 @@ details li{margin:4px 0}
 const KEY='event-board-state-v1';
 const TYPES=[['all','전체'],['contest','🏆 고상금·공모전'],['free','🎁 무인증 경품'],['sns','📣 SNS'],['auth','🔐 인증 필요']];
 const TYPE_NAME={free:'무인증',sns:'SNS',contest:'공모전',auth:'인증 필요'};
-const QUICK=[['rec','🔥 신청 추천'],['dday','주요 D-day'],['annToday','오늘 발표'],['dueToday','오늘 마감'],['mine','응모 완료'],['won','당첨'],['open','진행 중 전체'],['closed','마감됨']];
+const QUICK=[['open','📋 진행 중 전체'],['dueToday','⏳ 오늘 마감'],['rec','🔥 신청 추천'],['dday','주요 D-day'],['annToday','오늘 발표'],['mine','응모 완료'],['won','당첨'],['closed','마감됨']];
 const CAP={rec:'🔥 신청 추천 — 추천 점수순',dday:'⏰ 주요 D-day — 7일 안에 마감',annToday:'📢 오늘 발표',dueToday:'⏳ 오늘 마감',mine:'✅ 응모 완료로 표시한 이벤트',won:'🎉 당첨·수상',open:'📋 진행 중 전체',closed:'🗂 마감된 이벤트'};
 let data=JSON.parse(document.getElementById('seed').textContent);
 let state={};
 try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
 for(const k in state){if(typeof state[k]==='string')state[k]={s:state[k]}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
-let quick='rec',type='all',sort='score',query='';
+let quick='open',type='all',sort='deadline',query='';
 const picked=new Set();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -199,7 +199,7 @@ function card(e){
   <div class="meta"><span>마감 ${md(e.deadline)}</span><span>발표 ${ann}</span><span>입력 ${unk(e.asks)?'확인 못 함':esc(e.asks)}</span></div>
   <div class="note">추천 이유: ${esc(e.why)}</div>
   ${e.note?`<div class="note">${esc(e.note)}</div>`:''}
-  <div class="foot">${e.url?`<a class="go" href="${esc(e.url)}" target="_blank" rel="noopener">공식 페이지에서 응모 →</a>`:'<span class="unk">공식 링크 없음</span>'}${act}</div></div></article>`;
+  <div class="foot">${e.url?`<a class="go" href="${esc(e.url)}" target="_blank" rel="noopener">공식 페이지에서 응모 →</a>`:(e.src?'':'<span class="unk">공식 링크 없음</span>')}${e.src?`<a class="go" href="${esc(e.src)}" target="_blank" rel="noopener">기사 보기 →</a>`:''}${act}</div></div></article>`;
 }
 function mineCard(id,r){
   return `<article class="card done"><span class="ckx"></span><div><h3>${esc(r.title||id)}</h3><div class="host">${esc(r.host||'')}</div>
@@ -210,7 +210,7 @@ function mineCard(id,r){
 function visible(){
   let ev=pool().filter(e=>type==='all'||e.type===type);
   if(query){const q=query.toLowerCase();ev=ev.filter(e=>(e.title+' '+e.host).toLowerCase().includes(q))}
-  const by={score:(a,b)=>b.score-a.score,prize:(a,b)=>b.prizeValue-a.prizeValue,deadline:(a,b)=>a.deadline.localeCompare(b.deadline)}[sort];
+  const by={score:(a,b)=>b.score-a.score,prize:(a,b)=>b.prizeValue-a.prizeValue||(b.winnersN||0)-(a.winnersN||0),deadline:(a,b)=>a.deadline.localeCompare(b.deadline)||(b.winnersN||0)-(a.winnersN||0)}[sort];
   return ev.sort(by);
 }
 function render(){
