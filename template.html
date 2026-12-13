@@ -137,7 +137,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 const PKEY='event-board-pending-v1';
 let pending='';try{pending=localStorage.getItem(PKEY)||''}catch(e){}
 const setPending=id=>{pending=id;try{id?localStorage.setItem(PKEY,id):localStorage.removeItem(PKEY)}catch(e){}};
-const goUrl=e=>e.form||e.url||'';
+const goUrl=e=>e.form||'';
 let quick='open',type='all',sort='deadline',query='';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -149,12 +149,12 @@ const unk=v=>!v||v==='확인 못 함';
 const st=id=>state[id]?.s||'';
 const isOpen=e=>days(e.deadline)>=0;
 const isRec=e=>isOpen(e)&&!st(e.id)&&e.score>=70;
-const snap=e=>({s:'applied',title:e.title,host:e.host,deadline:e.deadline,announce:e.announce,url:goUrl(e)||e.src||'',prizeValue:e.prizeValue||0,at:today()});
+const snap=e=>({s:'applied',title:e.title,host:e.host,deadline:e.deadline,announce:e.announce,url:goUrl(e)||e.url||'',prizeValue:e.prizeValue||0,at:today()});
 const stLabel={applied:'응모 완료',won:'당첨',lost:'미당첨'};
 const ddText=d=>d<0?'마감':d===0?'D-DAY':'D-'+d;
 
 function pool(q){
-  const ev=data.events,t=today();
+  const ev=data.events.filter(e=>e.form),t=today();
   const f={rec:isRec,dday:e=>isOpen(e)&&days(e.deadline)<=7,annToday:e=>e.announce===t,dueToday:e=>e.deadline===t,mine:e=>!!st(e.id),won:e=>st(e.id)==='won',open:isOpen,closed:e=>!isOpen(e)}[q||quick];
   return ev.filter(f);
 }
@@ -188,16 +188,16 @@ function card(e){
     e.prizeValue?`<span class="b money">💰 ${won(e.prizeValue)}</span>`:'',
     `<span class="b sc">추천 ${e.score}</span>`,
     s?`<span class="b ok">${stLabel[s]}</span>`:'',
-    e.pasted?'<span class="b paste">공식 공지 확인 못 함 · 붙여 주신 목록</span>':(e.verified===false?'<span class="b">공식 글 미확인</span>':'')].join('');
+    !e.form?'<span class="b">응모 폼 못 찾음</span>':'',e.pasted?'<span class="b paste">공식 공지 확인 못 함 · 붙여 주신 목록</span>':(e.verified===false?'<span class="b">공식 글 미확인</span>':'')].join('');
   const ann=e.announce?md(e.announce):(e.announceNote&&!unk(e.announceNote)?esc(e.announceNote):'확인 못 함');
   const prize=unk(e.prize)?'<span class="unk">경품 확인 못 함</span>':esc(e.prize);
   const win=unk(e.winners)?'':' · '+esc(e.winners);
   const goA=(label,cls)=>`<a class="${cls}" href="${esc(go)}" target="_blank" rel="noopener" data-go="${esc(e.id)}">${label}</a>`;
   const title=go?`<a href="${esc(go)}" target="_blank" rel="noopener" data-go="${esc(e.id)}">${esc(e.title)}</a>`:esc(e.title);
-  const mainBtn=d<0?'':go?goA(e.form?'응모 폼 바로가기 →':'응모하러 가기 →','goBtn'):(e.src?`<a class="goBtn" href="${esc(e.src)}" target="_blank" rel="noopener" data-go="${esc(e.id)}">기사에서 확인 →</a>`:'<span class="unk">응모 링크 없음</span>');
+  const mainBtn=d<0?'':go?goA('응모하기 →','goBtn'):'<span class="unk">응모 폼 못 찾음</span>';
   const doneBtn=(!s||s==='applied')?`<button class="doneBtn" data-toggle="${esc(e.id)}" aria-pressed="${s==='applied'}">${s==='applied'?'✓ 응모 완료 (누르면 취소)':'✅ 응모 완료'}</button>`:'';
   const after=s?(s==='applied'?`<button class="mini" data-set="won" data-id="${esc(e.id)}">당첨</button><button class="mini" data-set="lost" data-id="${esc(e.id)}">미당첨</button>`:`<button class="mini" data-set="" data-id="${esc(e.id)}">되돌리기</button>`):'';
-  const links=[e.form&&e.url?`<a class="sub2" href="${esc(e.url)}" target="_blank" rel="noopener">공식 공지</a>`:'',(go&&e.src)?`<a class="sub2" href="${esc(e.src)}" target="_blank" rel="noopener">기사 보기</a>`:''].join('');
+  const links=e.url&&e.url!==e.form?`<a class="sub2" href="${esc(e.url)}" target="_blank" rel="noopener">공지</a>`:'';
   const ask=(pending===e.id&&!s)?`<div class="ask">응모하셨어요? <button class="doneBtn" data-toggle="${esc(e.id)}" aria-pressed="false">완료로 표시</button><button class="mini" data-dismiss="1">아직이요</button></div>`:'';
   return `<article class="card${s?' done':''}${d<0?' past':''}" id="c-${esc(e.id)}">
   <div><h3>${title}</h3><div class="host">${esc(e.host)}</div>
@@ -221,7 +221,7 @@ function visible(){
   if(query){const q=query.toLowerCase();ev=ev.filter(e=>(e.title+' '+e.host).toLowerCase().includes(q))}
   const by={score:(a,b)=>b.score-a.score,prize:(a,b)=>b.prizeValue-a.prizeValue||(b.winnersN||0)-(a.winnersN||0),deadline:(a,b)=>a.deadline.localeCompare(b.deadline)||(b.winnersN||0)-(a.winnersN||0)}[sort];
   const keep=quick==='mine'||quick==='won';
-  return ev.sort((a,b)=>(keep?0:(!!st(a.id))-(!!st(b.id)))||(!!a.pasted)-(!!b.pasted)||by(a,b));
+  return ev.sort((a,b)=>(keep?0:(!!st(a.id))-(!!st(b.id)))||(!a.form)-(!b.form)||(!!a.pasted)-(!!b.pasted)||by(a,b));
 }
 function render(){
   summary();chips();

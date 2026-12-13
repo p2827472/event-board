@@ -2,27 +2,6 @@
  "checked": "2026-12-14",
  "events": [
   {
-   "id": "gg-newsletter-2026-12",
-   "title": "나의 경기도 뉴스레터 연말 숨은 글자 퀴즈",
-   "host": "경기도",
-   "type": "free",
-   "deadline": "2026-12-21",
-   "announce": "2026-12-30",
-   "announceNote": "경기도청 이벤트 소식 게시판",
-   "prize": "네이버페이 포인트 5,000원",
-   "prizeValue": 5000,
-   "winners": "총 200명 (매주 50명)",
-   "how": "뉴스레터 구독 후 웹진에서 반짝이는 글자를 모아 초성 암호를 풀고 네이버 폼으로 제출. 매주 화요일 새 문제, 중복 당첨은 안 됨.",
-   "asks": "연락처, 뉴스레터 구독용 이메일",
-   "rules": "부정·비정상 경로 응모는 당첨 제외",
-   "score": 92,
-   "why": "당첨 200명에 매주 다시 응모할 수 있음",
-   "url": "https://www.gg.go.kr/cont/myggd_hot/user/event26.do",
-   "verified": true,
-   "winnersN": 200,
-   "source": "경기도청 누리집(gg.go.kr)"
-  },
-  {
    "id": "nps-initial-quiz-2026-12",
    "title": "국민연금 새 단장 기념 초성 퀴즈",
    "host": "국민연금공단",
@@ -85,7 +64,8 @@
    "url": "https://mediastat.or.kr/kor/event/EventPage.html",
    "verified": true,
    "winnersN": 0,
-   "source": "방송통계포털(mediastat.or.kr)"
+   "source": "방송통계포털(mediastat.or.kr)",
+   "form": "https://mediastat.or.kr/kor/event/EventPage.html"
   },
   {
    "id": "sen-edu4all-2026",
@@ -106,28 +86,8 @@
    "url": "https://campaign.daum-kg.net/edu4all",
    "verified": true,
    "winnersN": 0,
-   "source": "서울특별시교육청 보도 내용(기사로 확인)"
-  },
-  {
-   "id": "seoul-history-books-2026-12",
-   "title": "서울사료총서 최애 도서 찾기 (내 손안에 서울)",
-   "host": "서울특별시",
-   "type": "free",
-   "deadline": "2026-12-14",
-   "announce": "2026-12-14",
-   "announceNote": "내 손안에 서울",
-   "prize": "고양이 사쉐(간식)",
-   "prizeValue": 0,
-   "winners": "50명",
-   "how": "서울사료총서 중 좋아하는 책에 투표. 로그인 필요 여부는 확인 못 함.",
-   "asks": "확인 못 함",
-   "rules": "확인 못 함",
-   "score": 60,
-   "why": "오늘 마감, 반려묘가 있을 때만 쓸모 있는 경품",
-   "url": "https://mediahub.seoul.go.kr/missions/2000325",
-   "verified": true,
-   "winnersN": 50,
-   "source": "서울시 내 손안에 서울(mediahub.seoul.go.kr)"
+   "source": "서울특별시교육청 보도 내용(기사로 확인)",
+   "form": "https://campaign.daum-kg.net/edu4all"
   },
   {
    "id": "chest-idea-contest-2026",
@@ -149,7 +109,8 @@
    "verified": true,
    "note": "공식 홈페이지는 열리지만 본문에 요강이 없어, 일정·시상은 공모전 정리 사이트와 신문 기사로 확인했어요.",
    "winnersN": 7,
-   "source": "사랑의열매 공모전 누리집"
+   "source": "사랑의열매 공모전 누리집",
+   "form": "https://www.chest-contest.co.kr/receive_intro.asp?tp=contest_1"
   },
   {
    "id": "sangju-festival-idea-2027",
@@ -170,74 +131,8 @@
    "url": "https://sangjufestival.com",
    "verified": true,
    "winnersN": 3,
-   "source": "상주 축제 누리집"
-  },
-  {
-   "id": "tax-tribunal-vote-2026",
-   "title": "조세심판원 올해의 우수심판례 투표",
-   "host": "조세심판원",
-   "type": "free",
-   "deadline": "2026-12-17",
-   "announceNote": "투표 마감 후 1주일 안",
-   "prize": "네이버페이 1만원 100명, 교보문고 5만원 10명, 우수 의견 50만원 1명",
-   "prizeValue": 500000,
-   "winners": "총 111명",
-   "winnersN": 111,
-   "how": "심판례 15건 중 2건을 고르고 고른 이유를 100자 이상 적어 제출.",
-   "asks": "이름, 연락처",
-   "score": 72,
-   "why": "당첨 111명에 50만원 상품권도 있음",
-   "verified": false,
-   "src": "https://www.taxtimes.co.kr/news/article.html?no=278200",
-   "note": "응모 네이버폼은 국무총리실 공식 블로그 글 안에 있어요. 제 쪽에서는 그 블로그 글이 열리지 않아 폼 주소를 따로 못 넣었어요.",
-   "rules": "확인 못 함",
-   "announce": null,
-   "url": "https://blog.naver.com/primeministerkr/224508907183",
-   "source": "국무총리실 공식 블로그(세정신문 기사로 확인)"
-  },
-  {
-   "id": "busanport-top10-vote-2026",
-   "title": "2026 부산항 10대 성과 대국민 투표",
-   "host": "부산항만공사",
-   "type": "free",
-   "deadline": "2026-12-16",
-   "announceNote": "부산항만공사 누리집",
-   "prize": "커피 기프티콘",
-   "prizeValue": 4500,
-   "winners": "100명",
-   "winnersN": 100,
-   "how": "부산항만공사 누리집에서 후보 15개 중 3개를 고르면 끝.",
-   "asks": "휴대전화 번호",
-   "score": 74,
-   "why": "2분이면 끝나고 100명 추첨",
-   "verified": false,
-   "src": "https://www.newstown.co.kr/news/articleView.html?idxno=724766",
-   "note": "기사로 확인했어요. 투표 페이지는 부산항만공사 누리집에 있어요.",
-   "rules": "확인 못 함",
-   "announce": null,
-   "url": null,
-   "source": "부산항만공사 누리집(뉴스타운 기사로 확인)"
-  },
-  {
-   "id": "nia-webdrama-quiz-2026",
-   "title": "AI디지털배움터 웹드라마 퀴즈",
-   "host": "한국지능정보사회진흥원",
-   "type": "sns",
-   "deadline": "2026-12-16",
-   "announce": "2026-12-21",
-   "announceNote": "AI디지털배움터 공지사항",
-   "prize": "교보문고 2만원 1명, CGV 1만원 2명, 맥도날드 5천원 20명, 다이소 2천원 30명",
-   "prizeValue": 20000,
-   "winners": "총 53명",
-   "winnersN": 53,
-   "how": "유튜브 채널을 구독하고 웹드라마 2편을 본 뒤 구글 폼 퀴즈 제출. 마감은 16일 오후 6시.",
-   "asks": "확인 못 함",
-   "score": 58,
-   "why": "경품 종류가 많지만 유튜브 구독이 필요함",
-   "url": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=89edcef0c92c4cbda910063920487e2f",
-   "rules": "확인 못 함",
-   "verified": true,
-   "source": "AI디지털배움터 누리집(modu.go.kr)"
+   "source": "상주 축제 누리집",
+   "form": "https://sangjufestival.com/bbs/page.php?gr_id=G_02&hid=contest"
   },
   {
    "id": "nabo-fiscal-quiz-2026-12",
@@ -259,7 +154,8 @@
    "rules": "확인 못 함",
    "announce": null,
    "verified": true,
-   "source": "국회예산정책처 누리집(nabo.go.kr)"
+   "source": "국회예산정책처 누리집(nabo.go.kr)",
+   "form": "https://nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020"
   },
   {
    "id": "rice-listening-2026",
@@ -378,6 +274,26 @@
  ],
  "excluded": [
   {
+   "title": "AI디지털배움터 웹드라마 퀴즈",
+   "why": "유튜브 채널 구독이 참여 조건이라 뺌"
+  },
+  {
+   "title": "2026 부산항 10대 성과 대국민 투표",
+   "why": "부산항만공사 공식 공지와 투표 폼 주소를 찾지 못함(기사로만 확인)"
+  },
+  {
+   "title": "조세심판원 올해의 우수심판례 투표",
+   "why": "응모 폼이 국무총리실 블로그 글 안에만 있어 폼 주소를 찾지 못함(기사로만 확인)"
+  },
+  {
+   "title": "서울사료총서 최애 도서 찾기 (내 손안에 서울)",
+   "why": "공식 공지에 12월 13일 마감으로 나와 있어 끝남(서울 시민 대상)"
+  },
+  {
+   "title": "나의 경기도 뉴스레터 연말 숨은 글자 퀴즈",
+   "why": "뉴스레터 구독자 대상이고, 퀴즈 응모 폼 주소를 공식 페이지에서 찾지 못함"
+  },
+  {
    "title": "경기도 온라인 여론조사 신규 패널 가입",
    "why": "경기·서울·인천 거주자만 가능"
   },
@@ -490,5 +406,5 @@
    "why": "붙여 주신 목록의 폼 주소가 중간에 잘려 있어 정확한 주소를 알 수 없음(주소를 짐작해서 넣지 않음)"
   }
  ],
- "rule": "기관 공식 누리집이나 공식 계정 공지에서 시작한 이벤트만 넣어요. 네이버폼·구글폼·스모어·카카오 비즈폼은 공식 공지에 직접 걸린 것만. 계좌·카드·주민번호 전체·인증번호·비밀번호·입금을 요구하거나, 기관을 흉내 낸 주소, 출처 없는 단축 링크는 피싱 의심으로 빼요. 붙여 주신 목록에서 폼 주소가 온전하고 폼 서비스(구글 폼·스모어·카카오 비즈폼) 자체 주소인 것만 \"공식 공지 확인 못 함\" 표시를 달아 아래쪽에 넣어요."
+ "rule": "기관 공식 누리집이나 공식 계정 공지에서 시작한 이벤트만 넣어요. 네이버폼·구글폼·스모어·카카오 비즈폼은 공식 공지에 직접 걸린 것만. 계좌·카드·주민번호 전체·인증번호·비밀번호·입금을 요구하거나, 기관을 흉내 낸 주소, 출처 없는 단축 링크는 피싱 의심으로 빼요. 기관 SNS 구독·팔로우·좋아요·채널 추가 인증이 필요한 이벤트와, 응모 폼 주소를 못 찾은 이벤트도 빼요. 붙여 주신 목록에서 폼 주소가 온전하고 폼 서비스(구글 폼·스모어·카카오 비즈폼) 자체 주소인 것만 \"공식 공지 확인 못 함\" 표시를 달아 아래쪽에 넣어요."
 }
