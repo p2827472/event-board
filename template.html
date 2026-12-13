@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공모전·이벤트 현황판</title>
+<meta name="claude:search" content="진행 중인 공공기관 경품 퀴즈, 설문, SNS 이벤트와 공모전을 한눈에 모아 보는 현황판입니다. 마감 D-day, 경품, 당첨 인원, 참여 조건이 카드로 정리돼 있고, 유형 필터와 추천순·상금순·마감임박순 정렬을 쓸 수 있습니다. 응모한 카드에 체크해 응모 완료, 당첨, 미당첨으로 표시하는 개인용 응모 관리표입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f1,#16120f);--card:light-dark(#ffffff,#221c18);--ink:light-dark(#1d1915,#f3ece4);--mute:light-dark(#6b625a,#b3a79b);--line:light-dark(#e7ded3,#3a312a);--red:light-dark(#d8392b,#ff6a58);--gold:light-dark(#f2b632,#f2b632);--green:light-dark(#1f7a4d,#5fd39a);--band:light-dark(#d8392b,#7d1d14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+a{color:inherit}
+header{background:var(--band);color:#fff;padding:28px 16px 22px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px;font-weight:700}
+header p{margin:0;opacity:.9;font-size:15px}
+.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px}
+.sum div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
+.sum b{display:block;font-size:28px;line-height:1.1}
+.sum span{font-size:13px;opacity:.9}
+@media(max-width:600px){.sum{grid-template-columns:repeat(3,minmax(0,1fr))}.sum div:nth-child(n+4){grid-column:span 1}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-left:auto}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.card.done{border-color:var(--green)}
+.card.past{opacity:.55}
+.top{display:flex;gap:10px;align-items:flex-start}
+.top input{width:24px;height:24px;margin:3px 0 0;flex:none;accent-color:var(--red)}
+.top h3{margin:0;font-size:17px;line-height:1.35}
+.host{color:var(--mute);font-size:14px}
+.dday{flex:none;margin-left:auto;font-weight:700;font-size:15px;padding:2px 10px;border-radius:8px;background:var(--gold);color:#1d1915}
+.dday.soon{background:#f59a3a;color:#1d1915}
+.card.hot{border:2px solid var(--red)}
+.chips[hidden]{display:none}
+.dday.urgent{background:var(--red);color:#fff}
+.dday.over{background:var(--line);color:var(--mute)}
+dl{margin:0;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:3px 8px;font-size:15px}
+dt{color:var(--mute)}dd{margin:0}
+.unk{color:var(--mute)}
+.why{font-size:14px;background:light-dark(#fdf1df,#2e2519);border-radius:10px;padding:6px 10px}
+.why b{color:var(--red)}
+.note{font-size:13px;color:var(--mute)}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:4px}
+.go{font-size:15px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--red)}
+.tag{font-size:13px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);color:var(--mute)}
+.st{font-size:14px;font-weight:600;color:var(--green)}
+.mini{font:inherit;font-size:14px;min-height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.empty{padding:24px;text-align:center;color:var(--mute);grid-column:1/-1}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.dock .wrap{display:flex;gap:10px;align-items:center;padding:0}
+.dock small{color:var(--mute);font-size:13px}
+#apply{margin-left:auto;font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--red);color:#fff;cursor:pointer}
+#apply:disabled{background:var(--line);color:var(--mute);cursor:default}
+details{margin:28px 0 8px;font-size:15px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+details li{margin:4px 0}
+.meta{font-size:13px;color:var(--mute);margin:18px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>공모전·이벤트 현황판</h1>
+<p id="lede">진행 중인 경품·설문·공모전을 공식 페이지에서 직접 확인해 모았어요.</p>
+<div class="sum" id="sum"></div>
+</div></header>
+<main class="wrap">
+<div class="bar"><div class="chips" id="views" role="group" aria-label="보기"></div></div>
+<div class="bar">
+<div class="chips" id="filters" role="group" aria-label="유형"></div>
+<select id="sort" aria-label="정렬">
+<option value="score">추천순</option>
+<option value="prize">상금순</option>
+<option value="deadline">마감임박순</option>
+</select>
+</div>
+<div class="list" id="list"></div>
+<details id="ex"><summary>목록에서 뺀 이벤트</summary><ul id="exl"></ul></details>
+<p class="meta" id="meta"></p>
+</main>
+<div class="dock"><div class="wrap">
+<small>응모는 각 공식 페이지에서 직접 하고, 여기선 표시만 해요. 표시는 이 기기 브라우저에만 저장돼요.</small>
+<button id="apply" disabled>선택 0건 응모 완료로 표시</button>
+</div></div>
+<script id="seed" type="application/json">__DATA__</script>
+<script>
+{
+const KEY='event-board-state-v1';
+const TYPES=[['all','전체'],['free','무인증 경품'],['sns','SNS'],['contest','고상금·공모전'],['auth','인증 필요']];
+const TYPE_NAME={free:'무인증 경품',sns:'SNS 참여',contest:'고상금·공모전',auth:'인증 필요'};
+let data=JSON.parse(document.getElementById('seed').textContent);
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+for(const k in state){if(typeof state[k]==='string')state[k]={s:state[k]}}
+let filter='all',sort='score';
+const picked=new Set();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const days=s=>{const [y,m,d]=s.split('-').map(Number);const [ty,tm,td]=today().split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(ty,tm-1,td))/864e5)};
+const md=s=>{if(!s)return '';const [,m,d]=s.split('-');return Number(m)+'월 '+Number(d)+'일'};
+const val=v=>!v||v==='확인 못 함'?'<span class="unk">확인 못 함</span>':esc(v);
+const isOpen=e=>days(e.deadline)>=0;
+const stLabel={applied:'응모 완료',won:'당첨',lost:'미당첨'};
+const st=id=>state[id]?.s||'';
+const snap=e=>({s:'applied',title:e.title,host:e.host,deadline:e.deadline,announce:e.announce,url:e.url,at:today()});
+const groups=[['open','진행 중'],['closed','마감됨'],['mine','내 응모 기록']];
+let view='open';
+
+function summary(){
+  const t=today();const ev=data.events;const mine=Object.values(state);
+  const applied=mine.length;
+  const won=mine.filter(x=>x.s==='won').length;
+  const dueToday=ev.filter(e=>e.deadline===t&&!st(e.id)).length;
+  const annToday=mine.filter(x=>x.announce===t&&x.s==='applied').length+ev.filter(e=>e.announce===t&&!st(e.id)).length;
+  const rec=ev.filter(e=>isOpen(e)&&!st(e.id)&&e.score>=70).length;
+  document.getElementById('sum').innerHTML=[[applied,'총 응모'],[won,'당첨·수상'],[dueToday,'오늘 마감'],[annToday,'오늘 발표'],[rec,'신청 추천']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+}
+function chips(){
+  const open=data.events.filter(isOpen);
+  document.getElementById('views').innerHTML=groups.map(([k,l])=>{const n=k==='open'?open.length:k==='closed'?data.events.length-open.length:Object.keys(state).length;return `<button class="chip" data-v="${k}" aria-pressed="${k===view}">${l} ${n}</button>`}).join('');
+  document.getElementById('filters').hidden=view==='mine';
+  document.getElementById('filters').innerHTML=TYPES.map(([k,l])=>{
+    const pool=data.events.filter(e=>view==='closed'?!isOpen(e):isOpen(e));
+    const n=k==='all'?pool.length:pool.filter(e=>e.type===k).length;
+    return `<button class="chip" data-f="${k}" aria-pressed="${k===filter}">${l} ${n}</button>`}).join('');
+}
+function card(e){
+  const d=days(e.deadline);const s=st(e.id);
+  const dd=d<0?'<span class="dday over">마감</span>':d===0?'<span class="dday urgent">오늘 마감</span>':d===1?'<span class="dday urgent">내일 마감</span>':`<span class="dday${d<=3?' soon':''}">D-${d}</span>`;
+  const ann=e.announce?md(e.announce)+(e.announceNote?' · '+esc(e.announceNote):''):(e.announceNote?esc(e.announceNote):'<span class="unk">확인 못 함</span>');
+  const link=e.url?`<a class="go" href="${esc(e.url)}" target="_blank" rel="noopener">공식 페이지 열기</a>`:'<span class="tag">공식 링크 없음</span>';
+  const status=s?`<span class="st">${stLabel[s]}</span>`+(s==='applied'?'<button class="mini" data-set="won" data-id="'+esc(e.id)+'">당첨</button><button class="mini" data-set="lost" data-id="'+esc(e.id)+'">미당첨</button>':'')+`<button class="mini" data-set="" data-id="${esc(e.id)}">되돌리기</button>`:'';
+  return `<article class="card${s?' done':''}${d<0?' past':''}${d>=0&&d<=1&&!s?' hot':''}">
+  <div class="top">${!s&&d>=0?`<input type="checkbox" aria-label="${esc(e.title)} 선택" data-pick="${esc(e.id)}"${picked.has(e.id)?' checked':''}>`:''}
+  <div><h3>${esc(e.title)}</h3><div class="host">${esc(e.host)} · ${TYPE_NAME[e.type]||''}</div></div>${dd}</div>
+  <dl><dt>마감</dt><dd>${md(e.deadline)}</dd><dt>발표</dt><dd>${ann}</dd><dt>경품</dt><dd>${val(e.prize)}</dd><dt>당첨 인원</dt><dd>${val(e.winners)}</dd><dt>참여</dt><dd>${esc(e.how)}</dd><dt>입력 정보</dt><dd>${val(e.asks)}</dd></dl>
+  <div class="why">추천 <b>${e.score}</b> · ${esc(e.why)}</div>
+  ${e.note?`<div class="note">${esc(e.note)}</div>`:''}
+  <div class="foot">${link}${status}</div></article>`;
+}
+function render(){
+  summary();chips();
+  if(view==='mine'){mineList();return}
+  let ev=data.events.filter(e=>(view==='closed'?!isOpen(e):isOpen(e))&&(filter==='all'||e.type===filter));
+  const by={score:(a,b)=>b.score-a.score,prize:(a,b)=>b.prizeValue-a.prizeValue,deadline:(a,b)=>a.deadline.localeCompare(b.deadline)}[sort];
+  ev.sort((a,b)=>(!!st(a.id)-!!st(b.id))||by(a,b));
+  document.getElementById('list').innerHTML=ev.length?ev.map(card).join(''):'<div class="empty">'+(view==='closed'?'마감된 이벤트가 없어요.':'지금은 이 유형에서 확인된 이벤트가 없어요.')+'</div>';
+  const btn=document.getElementById('apply');btn.textContent=`선택 ${picked.size}건 응모 완료로 표시`;btn.disabled=!picked.size;
+}
+function mineList(){
+  const ids=Object.keys(state);const byId=Object.fromEntries(data.events.map(e=>[e.id,e]));
+  const rows=ids.map(id=>({id,...state[id],...(byId[id]?{title:byId[id].title,host:byId[id].host,announce:byId[id].announce,url:byId[id].url}:{})})).sort((a,b)=>(a.announce||'9').localeCompare(b.announce||'9'));
+  document.getElementById('list').innerHTML=rows.length?rows.map(r=>`<article class="card done"><div class="top"><div><h3>${esc(r.title||r.id)}</h3><div class="host">${esc(r.host||'')}</div></div></div>
+  <dl><dt>발표</dt><dd>${r.announce?md(r.announce)+(days(r.announce)===0?' (오늘)':''):'<span class="unk">공식 페이지에서 확인</span>'}</dd><dt>응모 표시일</dt><dd>${r.at?md(r.at):'<span class="unk">기록 없음</span>'}</dd></dl>
+  <div class="foot">${r.url?`<a class="go" href="${esc(r.url)}" target="_blank" rel="noopener">공식 페이지 열기</a>`:''}<span class="st">${stLabel[r.s]}</span>${r.s==='applied'?`<button class="mini" data-set="won" data-id="${esc(r.id)}">당첨</button><button class="mini" data-set="lost" data-id="${esc(r.id)}">미당첨</button>`:''}<button class="mini" data-set="" data-id="${esc(r.id)}">되돌리기</button></div></article>`).join(''):'<div class="empty">아직 응모 완료로 표시한 이벤트가 없어요.</div>';
+  const btn=document.getElementById('apply');btn.textContent=`선택 ${picked.size}건 응모 완료로 표시`;btn.disabled=!picked.size;
+}
+function meta(){
+  document.getElementById('meta').textContent=`이벤트 정보 확인일: ${data.checked}. 마감·경품은 바뀔 수 있으니 응모 전에 공식 페이지를 한 번 더 보세요.`;
+  document.getElementById('exl').innerHTML=(data.excluded||[]).map(x=>`<li><b>${esc(x.title)}</b>: ${esc(x.why)}</li>`).join('');
+}
+document.getElementById('views').addEventListener('click',ev=>{const b=ev.target.closest('[data-v]');if(!b)return;view=b.dataset.v;filter='all';render()});
+document.getElementById('filters').addEventListener('click',ev=>{const b=ev.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;render()});
+document.getElementById('sort').addEventListener('change',ev=>{sort=ev.target.value;render()});
+document.getElementById('list').addEventListener('change',ev=>{const id=ev.target.dataset.pick;if(!id)return;ev.target.checked?picked.add(id):picked.delete(id);render()});
+document.getElementById('list').addEventListener('click',ev=>{const b=ev.target.closest('[data-set]');if(!b)return;const v=b.dataset.set,id=b.dataset.id;if(v){const e=data.events.find(x=>x.id===id);state[id]={...(state[id]||(e?snap(e):{})),s:v}}else delete state[id];save();render()});
+document.getElementById('apply').addEventListener('click',()=>{for(const id of picked){const e=data.events.find(x=>x.id===id);if(e)state[id]=snap(e)}picked.clear();save();render()});
+meta();render();
+fetch('events.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.events)){data=j;meta();render()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>

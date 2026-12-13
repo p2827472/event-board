@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공모전·이벤트 현황판</title>
+<meta name="claude:search" content="진행 중인 공공기관 경품 퀴즈, 설문, SNS 이벤트와 공모전을 한눈에 모아 보는 현황판입니다. 마감 D-day, 경품, 당첨 인원, 참여 조건이 카드로 정리돼 있고, 유형 필터와 추천순·상금순·마감임박순 정렬을 쓸 수 있습니다. 응모한 카드에 체크해 응모 완료, 당첨, 미당첨으로 표시하는 개인용 응모 관리표입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f1,#16120f);--card:light-dark(#ffffff,#221c18);--ink:light-dark(#1d1915,#f3ece4);--mute:light-dark(#6b625a,#b3a79b);--line:light-dark(#e7ded3,#3a312a);--red:light-dark(#d8392b,#ff6a58);--gold:light-dark(#f2b632,#f2b632);--green:light-dark(#1f7a4d,#5fd39a);--band:light-dark(#d8392b,#7d1d14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+a{color:inherit}
+header{background:var(--band);color:#fff;padding:28px 16px 22px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px;font-weight:700}
+header p{margin:0;opacity:.9;font-size:15px}
+.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px}
+.sum div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
+.sum b{display:block;font-size:28px;line-height:1.1}
+.sum span{font-size:13px;opacity:.9}
+@media(max-width:600px){.sum{grid-template-columns:repeat(3,minmax(0,1fr))}.sum div:nth-child(n+4){grid-column:span 1}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-left:auto}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.card.done{border-color:var(--green)}
+.card.past{opacity:.55}
+.top{display:flex;gap:10px;align-items:flex-start}
+.top input{width:24px;height:24px;margin:3px 0 0;flex:none;accent-color:var(--red)}
+.top h3{margin:0;font-size:17px;line-height:1.35}
+.host{color:var(--mute);font-size:14px}
+.dday{flex:none;margin-left:auto;font-weight:700;font-size:15px;padding:2px 10px;border-radius:8px;background:var(--gold);color:#1d1915}
+.dday.soon{background:#f59a3a;color:#1d1915}
+.card.hot{border:2px solid var(--red)}
+.chips[hidden]{display:none}
+.dday.urgent{background:var(--red);color:#fff}
+.dday.over{background:var(--line);color:var(--mute)}
+dl{margin:0;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:3px 8px;font-size:15px}
+dt{color:var(--mute)}dd{margin:0}
+.unk{color:var(--mute)}
+.why{font-size:14px;background:light-dark(#fdf1df,#2e2519);border-radius:10px;padding:6px 10px}
+.why b{color:var(--red)}
+.note{font-size:13px;color:var(--mute)}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:4px}
+.go{font-size:15px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--red)}
+.tag{font-size:13px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);color:var(--mute)}
+.st{font-size:14px;font-weight:600;color:var(--green)}
+.mini{font:inherit;font-size:14px;min-height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.empty{padding:24px;text-align:center;color:var(--mute);grid-column:1/-1}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.dock .wrap{display:flex;gap:10px;align-items:center;padding:0}
+.dock small{color:var(--mute);font-size:13px}
+#apply{margin-left:auto;font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--red);color:#fff;cursor:pointer}
+#apply:disabled{background:var(--line);color:var(--mute);cursor:default}
+details{margin:28px 0 8px;font-size:15px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+details li{margin:4px 0}
+.meta{font-size:13px;color:var(--mute);margin:18px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>공모전·이벤트 현황판</h1>
+<p id="lede">진행 중인 경품·설문·공모전을 공식 페이지에서 직접 확인해 모았어요.</p>
+<div class="sum" id="sum"></div>
+</div></header>
+<main class="wrap">
+<div class="bar"><div class="chips" id="views" role="group" aria-label="보기"></div></div>
+<div class="bar">
+<div class="chips" id="filters" role="group" aria-label="유형"></div>
+<select id="sort" aria-label="정렬">
+<option value="score">추천순</option>
+<option value="prize">상금순</option>
+<option value="deadline">마감임박순</option>
+</select>
+</div>
+<div class="list" id="list"></div>
+<details id="ex"><summary>목록에서 뺀 이벤트</summary><ul id="exl"></ul></details>
+<p class="meta" id="meta"></p>
+</main>
+<div class="dock"><div class="wrap">
+<small>응모는 각 공식 페이지에서 직접 하고, 여기선 표시만 해요. 표시는 이 기기 브라우저에만 저장돼요.</small>
+<button id="apply" disabled>선택 0건 응모 완료로 표시</button>
+</div></div>
+<script id="seed" type="application/json">{
+  "checked": "2026-12-14",
+  "events": [
+    {
+      "id": "gg-newsletter-2026-12",
+      "title": "나의 경기도 뉴스레터 연말 숨은 글자 퀴즈",
+      "host": "경기도",
+      "type": "free",
+      "deadline": "2026-12-21",
+      "announce": "2026-12-30",
+      "announceNote": "경기도청 이벤트 소식 게시판",
+      "prize": "네이버페이 포인트 5,000원",
+      "prizeValue": 5000,
+      "winners": "총 200명 (매주 50명)",
+      "how": "뉴스레터 구독 후 웹진에서 반짝이는 글자를 모아 초성 암호를 풀고 네이버 폼으로 제출. 매주 화요일 새 문제, 중복 당첨은 안 됨.",
+      "asks": "연락처, 뉴스레터 구독용 이메일",
+      "rules": "부정·비정상 경로 응모는 당첨 제외",
+      "score": 92,
+      "why": "당첨 200명에 매주 다시 응모할 수 있음",
+      "url": "https://www.gg.go.kr/cont/myggd_hot/user/event26.do",
+      "verified": true
+    },
+    {
+      "id": "nps-initial-quiz-2026-12",
+      "title": "국민연금 새 단장 기념 초성 퀴즈",
+      "host": "국민연금공단",
+      "type": "free",
+      "deadline": "2026-12-17",
+      "announce": null,
+      "announceNote": "경품은 12월 중 발송 예정",
+      "prize": "다이소 모바일 금액권 5,000원",
+      "prizeValue": 5000,
+      "winners": "60명",
+      "how": "홈페이지에서 새 이름을 확인하고 초성 정답을 네이버 폼으로 제출. 1인 1회.",
+      "asks": "연락처",
+      "rules": "중복·부정 참여는 추첨 제외",
+      "score": 84,
+      "why": "1분이면 끝나는 초성 퀴즈, 당첨 60명",
+      "url": "https://www.npsonair.kr/nps_event/4048",
+      "verified": true
+    },
+    {
+      "id": "goodprice-survey-2026",
+      "title": "착한가격업소·홈페이지 이용자 만족도 설문",
+      "host": "행정안전부 착한가격업소",
+      "type": "free",
+      "deadline": "2026-12-16",
+      "announce": null,
+      "announceNote": "12월 중 홈페이지 공지사항",
+      "prize": "편의점 모바일 상품권 5,000원 / 우수 의견 아이스크림 상품권 1만 원",
+      "prizeValue": 10000,
+      "winners": "추첨 100명 + 우수 의견 3명",
+      "how": "링크로 설문 참여(약 5분). 착한가격업소나 홈페이지를 써 본 사람이 대상.",
+      "asks": "휴대전화번호 (개인정보 동의해야 추첨 대상)",
+      "rules": "확인 못 함",
+      "score": 80,
+      "why": "당첨 100명 이상, 설문 5분",
+      "url": "https://www.goodprice.go.kr/cmnt/boardInfo.do?bbsId=BBSCTT_00101&bbscttSn=68",
+      "verified": true
+    },
+    {
+      "id": "mediastat-ox-2026-12",
+      "title": "방송통계포털 12월 OX 퀴즈",
+      "host": "방송통계포털",
+      "type": "free",
+      "deadline": "2026-12-21",
+      "announce": "2026-12-23",
+      "announceNote": "방송통계포털 공지사항",
+      "prize": "확인 못 함",
+      "prizeValue": 0,
+      "winners": "확인 못 함",
+      "how": "OX 한 문제(방송 프로그램 수출입 통계)에 답하고 응모. 힌트 메뉴가 페이지에 안내돼 있음.",
+      "asks": "이름, 휴대전화번호",
+      "rules": "없음",
+      "score": 72,
+      "why": "한 문제라 금방이지만 공식 페이지에 경품·인원이 안 나와 있음",
+      "url": "https://mediastat.or.kr/kor/event/EventPage.html",
+      "verified": true
+    },
+    {
+      "id": "sen-edu4all-2026",
+      "title": "서울시교육청 '모두를 위한 기본교육' 온라인 캠페인",
+      "host": "서울특별시교육청 · 다음",
+      "type": "free",
+      "deadline": "2026-12-31",
+      "announce": null,
+      "announceNote": "확인 못 함",
+      "prize": "확인 못 함",
+      "prizeValue": 0,
+      "winners": "확인 못 함",
+      "how": "퀴즈, 지표 짝 맞추기, 정책 게임 세 가지에 참여 후 이름·연락처 입력. 마감일은 보도 기사 기준.",
+      "asks": "이름, 연락처",
+      "rules": "없음",
+      "score": 64,
+      "why": "누구나 참여 가능하지만 경품·인원이 공식 페이지에 없음",
+      "url": "https://campaign.daum-kg.net/edu4all",
+      "verified": true
+    },
+    {
+      "id": "seoul-history-books-2026-12",
+      "title": "서울사료총서 최애 도서 찾기 (내 손안에 서울)",
+      "host": "서울특별시",
+      "type": "free",
+      "deadline": "2026-12-14",
+      "announce": "2026-12-14",
+      "announceNote": "내 손안에 서울",
+      "prize": "고양이 사쉐(간식)",
+      "prizeValue": 0,
+      "winners": "50명",
+      "how": "서울사료총서 중 좋아하는 책에 투표. 로그인 필요 여부는 확인 못 함.",
+      "asks": "확인 못 함",
+      "rules": "확인 못 함",
+      "score": 60,
+      "why": "오늘 마감, 반려묘가 있을 때만 쓸모 있는 경품",
+      "url": "https://mediahub.seoul.go.kr/missions/2000325",
+      "verified": true
+    },
+    {
+      "id": "ex-yearend-insta-2026",
+      "title": "한국도로공사 2026 연말결산+F 인스타그램 이벤트",
+      "host": "한국도로공사",
+      "type": "sns",
+      "deadline": "2026-12-21",
+      "announce": "2026-12-24",
+      "announceNote": "정리 사이트 기준",
+      "prize": "음료·디저트 세트",
+      "prizeValue": 0,
+      "winners": "50명",
+      "how": "한국도로공사 인스타그램 팔로우, 기억에 남는 콘텐츠를 댓글로 남기고 프로필 링크의 구글 폼 제출.",
+      "asks": "구글 폼 항목 확인 못 함",
+      "rules": "확인 못 함",
+      "score": 55,
+      "why": "당첨 50명이지만 팔로우·댓글·폼 세 단계",
+      "url": null,
+      "verified": false,
+      "note": "인스타그램은 열어 볼 수 없어 정리 사이트 내용만 확인했어요. 응모 전 한국도로공사 공식 계정에서 글을 직접 찾아 확인하세요."
+    },
+    {
+      "id": "chest-idea-contest-2026",
+      "title": "사랑의열매 배분사업 아이디어 공모전",
+      "host": "사회복지공동모금회",
+      "type": "contest",
+      "deadline": "2027-01-15",
+      "announce": null,
+      "announceNote": "2027년 3월 중",
+      "prize": "대상 200만 원(보건복지부 장관상) 등 총 600만 원",
+      "prizeValue": 2000000,
+      "winners": "7건 (대상 1, 최우수 2, 우수 4)",
+      "how": "복지사업 아이디어 제안서를 공모전 홈페이지로 온라인 접수. 개인, 5인 이내 팀, 기관 가능. 참가비 없음.",
+      "asks": "제안서·신청서",
+      "rules": "기준에 맞는 작품이 없으면 시상 조정",
+      "score": 35,
+      "why": "상금이 크고 경쟁작이 많지 않을 분야, 다만 제안서 작성이 필요",
+      "url": "https://www.chest-contest.co.kr",
+      "verified": true,
+      "note": "공식 홈페이지는 열리지만 본문에 요강이 없어, 일정·시상은 공모전 정리 사이트와 신문 기사로 확인했어요."
+    },
+    {
+      "id": "sangju-festival-idea-2027",
+      "title": "상주시 대표축제 대국민 아이디어 공모전",
+      "host": "상주시",
+      "type": "contest",
+      "deadline": "2027-01-15",
+      "announce": null,
+      "announceNote": "2027년 2월 말 결과 발표·시상식",
+      "prize": "대상 3,000만 원 / 최우수 2,000만 원 / 우수 1,000만 원",
+      "prizeValue": 30000000,
+      "winners": "3명(팀)",
+      "how": "만 19세 이상 개인·팀. 참가신청서, 요약본(3쪽), 축제 종합기획 제안서(30쪽 이내) 등 서식 6종을 홈페이지로 접수. 1월 15일 18시 마감, 본선은 온라인 투표와 발표 평가.",
+      "asks": "서식 6종, 개인정보·저작권 동의서",
+      "rules": "중복 수상 불가",
+      "score": 30,
+      "why": "상금 최고지만 30쪽 기획서와 발표 평가까지 있음",
+      "url": "https://sangjufestival.com",
+      "verified": true
+    }
+  ],
+  "excluded": [
+    { "title": "경기도 온라인 여론조사 신규 패널 가입", "why": "경기·서울·인천 거주자만 가능" },
+    { "title": "서초구 소식지 새해 소원 이벤트", "why": "서초구 동 이름까지 적는 구민 대상 설문" },
+    { "title": "말하면척척 신규 가입 이벤트", "why": "앱 설치와 회원가입 필요" },
+    { "title": "통쾌한 한끼 식당 추천", "why": "손목닥터 9988 앱 사용자 대상" },
+    { "title": "장애통계데이터포털 퀴즈", "why": "공식 페이지에 종료로 표시됨" },
+    { "title": "EBS AI이솦 퀴즈쇼", "why": "공식 페이지가 열리지 않아 확인 못 함, 로그인 필요" },
+    { "title": "성남시 홈페이지 오류 찾기", "why": "공식 페이지가 열리지 않아 확인 못 함" },
+    { "title": "계양구 관광 설문, 행안부 사회연대경제 캠페인", "why": "공식 응모 페이지를 찾지 못함" }
+  ]
+}
+</script>
+<script>
+{
+const KEY='event-board-state-v1';
+const TYPES=[['all','전체'],['free','무인증 경품'],['sns','SNS'],['contest','고상금·공모전'],['auth','인증 필요']];
+const TYPE_NAME={free:'무인증 경품',sns:'SNS 참여',contest:'고상금·공모전',auth:'인증 필요'};
+let data=JSON.parse(document.getElementById('seed').textContent);
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+for(const k in state){if(typeof state[k]==='string')state[k]={s:state[k]}}
+let filter='all',sort='score';
+const picked=new Set();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const days=s=>{const [y,m,d]=s.split('-').map(Number);const [ty,tm,td]=today().split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(ty,tm-1,td))/864e5)};
+const md=s=>{if(!s)return '';const [,m,d]=s.split('-');return Number(m)+'월 '+Number(d)+'일'};
+const val=v=>!v||v==='확인 못 함'?'<span class="unk">확인 못 함</span>':esc(v);
+const isOpen=e=>days(e.deadline)>=0;
+const stLabel={applied:'응모 완료',won:'당첨',lost:'미당첨'};
+const st=id=>state[id]?.s||'';
+const snap=e=>({s:'applied',title:e.title,host:e.host,deadline:e.deadline,announce:e.announce,url:e.url,at:today()});
+const groups=[['open','진행 중'],['closed','마감됨'],['mine','내 응모 기록']];
+let view='open';
+
+function summary(){
+  const t=today();const ev=data.events;const mine=Object.values(state);
+  const applied=mine.length;
+  const won=mine.filter(x=>x.s==='won').length;
+  const dueToday=ev.filter(e=>e.deadline===t&&!st(e.id)).length;
+  const annToday=mine.filter(x=>x.announce===t&&x.s==='applied').length+ev.filter(e=>e.announce===t&&!st(e.id)).length;
+  const rec=ev.filter(e=>isOpen(e)&&!st(e.id)&&e.score>=70).length;
+  document.getElementById('sum').innerHTML=[[applied,'총 응모'],[won,'당첨·수상'],[dueToday,'오늘 마감'],[annToday,'오늘 발표'],[rec,'신청 추천']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+}
+function chips(){
+  const open=data.events.filter(isOpen);
+  document.getElementById('views').innerHTML=groups.map(([k,l])=>{const n=k==='open'?open.length:k==='closed'?data.events.length-open.length:Object.keys(state).length;return `<button class="chip" data-v="${k}" aria-pressed="${k===view}">${l} ${n}</button>`}).join('');
+  document.getElementById('filters').hidden=view==='mine';
+  document.getElementById('filters').innerHTML=TYPES.map(([k,l])=>{
+    const pool=data.events.filter(e=>view==='closed'?!isOpen(e):isOpen(e));
+    const n=k==='all'?pool.length:pool.filter(e=>e.type===k).length;
+    return `<button class="chip" data-f="${k}" aria-pressed="${k===filter}">${l} ${n}</button>`}).join('');
+}
+function card(e){
+  const d=days(e.deadline);const s=st(e.id);
+  const dd=d<0?'<span class="dday over">마감</span>':d===0?'<span class="dday urgent">오늘 마감</span>':d===1?'<span class="dday urgent">내일 마감</span>':`<span class="dday${d<=3?' soon':''}">D-${d}</span>`;
+  const ann=e.announce?md(e.announce)+(e.announceNote?' · '+esc(e.announceNote):''):(e.announceNote?esc(e.announceNote):'<span class="unk">확인 못 함</span>');
+  const link=e.url?`<a class="go" href="${esc(e.url)}" target="_blank" rel="noopener">공식 페이지 열기</a>`:'<span class="tag">공식 링크 없음</span>';
+  const status=s?`<span class="st">${stLabel[s]}</span>`+(s==='applied'?'<button class="mini" data-set="won" data-id="'+esc(e.id)+'">당첨</button><button class="mini" data-set="lost" data-id="'+esc(e.id)+'">미당첨</button>':'')+`<button class="mini" data-set="" data-id="${esc(e.id)}">되돌리기</button>`:'';
+  return `<article class="card${s?' done':''}${d<0?' past':''}${d>=0&&d<=1&&!s?' hot':''}">
+  <div class="top">${!s&&d>=0?`<input type="checkbox" aria-label="${esc(e.title)} 선택" data-pick="${esc(e.id)}"${picked.has(e.id)?' checked':''}>`:''}
+  <div><h3>${esc(e.title)}</h3><div class="host">${esc(e.host)} · ${TYPE_NAME[e.type]||''}</div></div>${dd}</div>
+  <dl><dt>마감</dt><dd>${md(e.deadline)}</dd><dt>발표</dt><dd>${ann}</dd><dt>경품</dt><dd>${val(e.prize)}</dd><dt>당첨 인원</dt><dd>${val(e.winners)}</dd><dt>참여</dt><dd>${esc(e.how)}</dd><dt>입력 정보</dt><dd>${val(e.asks)}</dd></dl>
+  <div class="why">추천 <b>${e.score}</b> · ${esc(e.why)}</div>
+  ${e.note?`<div class="note">${esc(e.note)}</div>`:''}
+  <div class="foot">${link}${status}</div></article>`;
+}
+function render(){
+  summary();chips();
+  if(view==='mine'){mineList();return}
+  let ev=data.events.filter(e=>(view==='closed'?!isOpen(e):isOpen(e))&&(filter==='all'||e.type===filter));
+  const by={score:(a,b)=>b.score-a.score,prize:(a,b)=>b.prizeValue-a.prizeValue,deadline:(a,b)=>a.deadline.localeCompare(b.deadline)}[sort];
+  ev.sort((a,b)=>(!!st(a.id)-!!st(b.id))||by(a,b));
+  document.getElementById('list').innerHTML=ev.length?ev.map(card).join(''):'<div class="empty">'+(view==='closed'?'마감된 이벤트가 없어요.':'지금은 이 유형에서 확인된 이벤트가 없어요.')+'</div>';
+  const btn=document.getElementById('apply');btn.textContent=`선택 ${picked.size}건 응모 완료로 표시`;btn.disabled=!picked.size;
+}
+function mineList(){
+  const ids=Object.keys(state);const byId=Object.fromEntries(data.events.map(e=>[e.id,e]));
+  const rows=ids.map(id=>({id,...state[id],...(byId[id]?{title:byId[id].title,host:byId[id].host,announce:byId[id].announce,url:byId[id].url}:{})})).sort((a,b)=>(a.announce||'9').localeCompare(b.announce||'9'));
+  document.getElementById('list').innerHTML=rows.length?rows.map(r=>`<article class="card done"><div class="top"><div><h3>${esc(r.title||r.id)}</h3><div class="host">${esc(r.host||'')}</div></div></div>
+  <dl><dt>발표</dt><dd>${r.announce?md(r.announce)+(days(r.announce)===0?' (오늘)':''):'<span class="unk">공식 페이지에서 확인</span>'}</dd><dt>응모 표시일</dt><dd>${r.at?md(r.at):'<span class="unk">기록 없음</span>'}</dd></dl>
+  <div class="foot">${r.url?`<a class="go" href="${esc(r.url)}" target="_blank" rel="noopener">공식 페이지 열기</a>`:''}<span class="st">${stLabel[r.s]}</span>${r.s==='applied'?`<button class="mini" data-set="won" data-id="${esc(r.id)}">당첨</button><button class="mini" data-set="lost" data-id="${esc(r.id)}">미당첨</button>`:''}<button class="mini" data-set="" data-id="${esc(r.id)}">되돌리기</button></div></article>`).join(''):'<div class="empty">아직 응모 완료로 표시한 이벤트가 없어요.</div>';
+  const btn=document.getElementById('apply');btn.textContent=`선택 ${picked.size}건 응모 완료로 표시`;btn.disabled=!picked.size;
+}
+function meta(){
+  document.getElementById('meta').textContent=`이벤트 정보 확인일: ${data.checked}. 마감·경품은 바뀔 수 있으니 응모 전에 공식 페이지를 한 번 더 보세요.`;
+  document.getElementById('exl').innerHTML=(data.excluded||[]).map(x=>`<li><b>${esc(x.title)}</b>: ${esc(x.why)}</li>`).join('');
+}
+document.getElementById('views').addEventListener('click',ev=>{const b=ev.target.closest('[data-v]');if(!b)return;view=b.dataset.v;filter='all';render()});
+document.getElementById('filters').addEventListener('click',ev=>{const b=ev.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;render()});
+document.getElementById('sort').addEventListener('change',ev=>{sort=ev.target.value;render()});
+document.getElementById('list').addEventListener('change',ev=>{const id=ev.target.dataset.pick;if(!id)return;ev.target.checked?picked.add(id):picked.delete(id);render()});
+document.getElementById('list').addEventListener('click',ev=>{const b=ev.target.closest('[data-set]');if(!b)return;const v=b.dataset.set,id=b.dataset.id;if(v){const e=data.events.find(x=>x.id===id);state[id]={...(state[id]||(e?snap(e):{})),s:v}}else delete state[id];save();render()});
+document.getElementById('apply').addEventListener('click',()=>{for(const id of picked){const e=data.events.find(x=>x.id===id);if(e)state[id]=snap(e)}picked.clear();save();render()});
+meta();render();
+fetch('events.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.events)){data=j;meta();render()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>
