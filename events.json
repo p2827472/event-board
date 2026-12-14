@@ -25,29 +25,6 @@
       "note": "검증: 응모 화면·공식 공지 직접 확인(2026-12-14)"
     },
     {
-      "id": "khs-disaster-safety-contest-2027",
-      "title": "2027 국가유산 재난안전 공모전",
-      "host": "국가유산청",
-      "type": "contest",
-      "deadline": "2026-12-28",
-      "announce": "2027-02-03",
-      "announceNote": "수상작 발표 2027년 2월 3일 예정(공모전 누리집)",
-      "prize": "총상금 1,000만 원 (동영상 최우수 200만 원, 포스터 최우수 170만 원 등)",
-      "prizeValue": 2000000,
-      "winners": "12점 (동영상 6, 포스터 6)",
-      "how": "동영상이나 포스터를 공모전 누리집에서 온라인 접수(12월 28일 18시 마감). 대한민국 국민 누구나, 개인 또는 3인 이내 팀.",
-      "asks": "작품, 신청서",
-      "score": 25,
-      "why": "상금이 크지만 영상이나 포스터를 만들어야 함",
-      "url": "https://www.khs.go.kr/multiBbz/selectMultiBbzView.do?bbzId=newpublic&id=21805&mn=NS_01_01&no=28465",
-      "form": "http://www.국가유산재난안전공모전.com",
-      "source": "국가유산청 누리집 공지",
-      "rules": "AI로만 만든 작품, 무료 디자인 서식으로 만든 작품은 출품 불가. 중복 접수 불가.",
-      "verified": true,
-      "note": "검증: 응모 화면·공식 공지 직접 확인(2026-12-14)",
-      "winnersN": 12
-    },
-    {
       "id": "nps-initial-quiz-2026-12",
       "title": "국민연금 새 단장 기념 초성 퀴즈",
       "host": "국민연금공단",
@@ -97,29 +74,6 @@
       "note": "응모: 네이버 폼(휴대폰에서 열림). 검증: 공식 공지 직접 확인(2026-12-14)"
     },
     {
-      "id": "mpm-first-sentence-2026",
-      "title": "우리가 쓰는 국민추천제 첫 문장! 홍보 문구 공모",
-      "host": "인사혁신처",
-      "type": "contest",
-      "deadline": "2026-12-31",
-      "announce": null,
-      "announceNote": "공고 기준 추후 발표",
-      "prize": "최우수 2명 각 10만 원 상당, 우수 3명 각 5만 원 상당, 참여자 165명 커피 쿠폰",
-      "prizeValue": 100000,
-      "winners": "170명 (최우수 2, 우수 3, 참여상 165)",
-      "winnersN": 170,
-      "how": "국민추천제 홍보 대표 문구(20자 안팎), 부가 문구, 제안 이유를 네이버폼으로 제출.",
-      "asks": "이름, 전화번호, 문구",
-      "score": 70,
-      "why": "짧은 문구 하나면 되고 참여상만 165명이라 당첨 가능성이 높음",
-      "url": "https://modu.go.kr/front/epilogue/epilogueBbsViewPage.do?bbs_id=b90925b6921b4beab276cb8f93fa2466",
-      "form": "https://naver.me/GprML2S8",
-      "source": "행정안전부 모두의 광장 공지(인사혁신처)",
-      "rules": "확인 못 함",
-      "verified": true,
-      "note": "응모: 네이버 폼(휴대폰에서 열림). 폼 주소는 공식 공지에 걸린 주소예요."
-    },
-    {
       "id": "mediastat-ox-2026-12",
       "title": "방송통계포털 12월 OX 퀴즈",
       "host": "방송통계포털",
@@ -165,52 +119,6 @@
       "winnersN": 0,
       "source": "서울특별시교육청 보도 내용(기사로 확인)",
       "form": "https://campaign.daum-kg.net/edu4all",
-      "note": "공식 공지 확인 못 함"
-    },
-    {
-      "id": "chest-idea-contest-2026",
-      "title": "사랑의열매 배분사업 아이디어 공모전",
-      "host": "사회복지공동모금회",
-      "type": "contest",
-      "deadline": "2027-01-15",
-      "announce": null,
-      "announceNote": "2027년 3월 중",
-      "prize": "대상 200만 원(보건복지부 장관상) 등 총 600만 원",
-      "prizeValue": 2000000,
-      "winners": "7건 (대상 1, 최우수 2, 우수 4)",
-      "how": "복지사업 아이디어 제안서를 공모전 홈페이지로 온라인 접수. 개인, 5인 이내 팀, 기관 가능. 참가비 없음.",
-      "asks": "제안서·신청서",
-      "rules": "기준에 맞는 작품이 없으면 시상 조정",
-      "score": 35,
-      "why": "상금이 크고 경쟁작이 많지 않을 분야, 다만 제안서 작성이 필요",
-      "url": "https://www.chest-contest.co.kr",
-      "verified": false,
-      "note": "공식 공지 확인 못 함. 공식 홈페이지는 열리지만 본문에 요강이 없어, 일정·시상은 공모전 정리 사이트와 신문 기사로 확인했어요.",
-      "winnersN": 7,
-      "source": "사랑의열매 공모전 누리집",
-      "form": "https://www.chest-contest.co.kr/receive_intro.asp?tp=contest_1"
-    },
-    {
-      "id": "sangju-festival-idea-2027",
-      "title": "상주시 대표축제 대국민 아이디어 공모전",
-      "host": "상주시",
-      "type": "contest",
-      "deadline": "2027-01-15",
-      "announce": null,
-      "announceNote": "2027년 2월 말 결과 발표·시상식",
-      "prize": "대상 3,000만 원 / 최우수 2,000만 원 / 우수 1,000만 원",
-      "prizeValue": 30000000,
-      "winners": "3명(팀)",
-      "how": "만 19세 이상 개인·팀. 참가신청서, 요약본(3쪽), 축제 종합기획 제안서(30쪽 이내) 등 서식 6종을 홈페이지로 접수. 1월 15일 18시 마감, 본선은 온라인 투표와 발표 평가.",
-      "asks": "서식 6종, 개인정보·저작권 동의서",
-      "rules": "중복 수상 불가",
-      "score": 30,
-      "why": "상금 최고지만 30쪽 기획서와 발표 평가까지 있음",
-      "url": "https://sangjufestival.com",
-      "verified": false,
-      "winnersN": 3,
-      "source": "상주 축제 누리집",
-      "form": "https://sangjufestival.com/bbs/page.php?gr_id=G_02&hid=contest",
       "note": "공식 공지 확인 못 함"
     },
     {
@@ -336,28 +244,6 @@
       "pasted": true,
       "form": "https://bizformplus.kakao.com/?formId=MA-5408",
       "source": "붙여 주신 목록(기관 공식 공지는 못 찾음)"
-    },
-    {
-      "id": "molit-smartcity-ai-idea-2026",
-      "title": "2026 국가시범도시 AI 아이디어·기술 공모전 (아이디어 부문)",
-      "host": "국토교통부",
-      "type": "contest",
-      "deadline": "2026-12-14",
-      "announce": null,
-      "announceNote": "공고 기준 추후 발표",
-      "prize": "총상금 1,000만 원",
-      "prizeValue": 1000000,
-      "winners": "공고 참고",
-      "how": "국가시범도시에 쓸 AI 아이디어를 공모전 누리집에서 신청. 아이디어 부문은 누구나 참여 가능.",
-      "asks": "신청서·아이디어 설명",
-      "score": 30,
-      "why": "오늘 오후 6시 마감, 아이디어 제안서가 필요",
-      "url": "https://smartcity-ai.kr/",
-      "form": "https://smartcity-ai.kr/apply/idea/terms",
-      "source": "공모전 공식 누리집",
-      "rules": "확인 못 함",
-      "verified": false,
-      "note": "공식 공지 확인 못 함. 오늘(12월 14일) 오후 6시 마감이에요. 누리집 회원 가입이 필요할 수 있어요."
     },
     {
       "id": "mois-sse-campaign-2026",
@@ -542,6 +428,26 @@
     {
       "title": "광해광업공단 골든벨·교육부 행복한교육·과학관협회 OX 퀴즈",
       "why": "정리 사이트에만 있고 실제 응모 화면 주소를 못 찾아 뺌"
+    },
+    {
+      "title": "2027 국가유산 재난안전 공모전",
+      "why": "공모전이라 뺌(사용자 지시 2026-12-14)"
+    },
+    {
+      "title": "우리가 쓰는 국민추천제 첫 문장! 홍보 문구 공모",
+      "why": "공모전이라 뺌(사용자 지시 2026-12-14)"
+    },
+    {
+      "title": "사랑의열매 배분사업 아이디어 공모전",
+      "why": "공모전이라 뺌(사용자 지시 2026-12-14)"
+    },
+    {
+      "title": "상주시 대표축제 대국민 아이디어 공모전",
+      "why": "공모전이라 뺌(사용자 지시 2026-12-14)"
+    },
+    {
+      "title": "2026 국가시범도시 AI 아이디어·기술 공모전 (아이디어 부문)",
+      "why": "공모전이라 뺌(사용자 지시 2026-12-14)"
     }
   ],
   "rule": "기관 공식 누리집이나 공식 계정 공지에서 시작한 이벤트만 넣어요. 네이버폼·구글폼·스모어·카카오 비즈폼은 공식 공지에 직접 걸린 것만. 계좌·카드·주민번호 전체·인증번호·비밀번호·입금을 요구하거나, 기관을 흉내 낸 주소, 출처 없는 단축 링크는 피싱 의심으로 빼요. 기관 SNS 구독·팔로우·좋아요·채널 추가 인증이 필요한 이벤트와, 응모 폼 주소를 못 찾은 이벤트도 빼요. 붙여 주신 목록에서 폼 주소가 온전하고 폼 서비스(구글 폼·스모어·카카오 비즈폼) 자체 주소인 것만 \"공식 공지 확인 못 함\" 표시를 달아 아래쪽에 넣어요."
