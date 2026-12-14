@@ -102,6 +102,9 @@ details{font-size:15px;margin-top:8px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 details li{margin:4px 0}
 @media(max-width:420px){@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s,background .15s}}
+.sync{margin:10px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.sync textarea,.sync input{width:100%;box-sizing:border-box;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg,transparent);color:inherit;margin:6px 0}
+.sync p{font-size:14px;color:var(--mute);margin:6px 0}
 </style>
 </head>
 <body>
@@ -112,6 +115,14 @@ details li{margin:4px 0}
 </div>
 <input id="q" type="search" placeholder="이벤트 이름이나 기관 검색" hidden>
 <div class="sum" id="sum"></div>
+<details class="sync" id="sync"><summary>📲 다른 기기로 응모 완료 표시 옮기기</summary>
+<p>1) 표시가 있는 기기에서 <b>주소 만들기</b>를 누르고 복사해요. 2) 다른 기기에서 그 주소를 열면 표시가 합쳐져요(있던 표시는 지우지 않아요). 주소를 열기 어려우면 아래 칸에 붙여 넣고 <b>가져오기</b>를 눌러요.</p>
+<div class="foot"><button class="mini" id="syncMake">주소 만들기</button><button class="mini" id="syncCopy">복사</button></div>
+<textarea id="syncOut" rows="3" readonly placeholder="여기에 옮길 주소가 나와요"></textarea>
+<input id="syncIn" type="text" placeholder="다른 기기에서 받은 주소나 코드 붙여넣기">
+<div class="foot"><button class="mini" id="syncGet">가져오기</button></div>
+<p id="syncMsg" role="status"></p>
+</details>
 <div class="quick" id="quick" role="group" aria-label="빠른 보기"></div>
 <div class="cap" id="cap"></div>
 <div class="types" id="types" role="group" aria-label="유형"></div>
@@ -120,7 +131,7 @@ details li{margin:4px 0}
 <div class="strip" id="strip"></div>
 <div class="list" id="list"></div>
 <p class="small" id="meta"></p>
-<p class="small">응모는 각 응모 폼이나 공식 페이지에서 직접 해요. 현황판은 응모했는지 알 수 없으니, 응모한 뒤 카드의 <b>응모 완료</b> 버튼을 눌러 주세요. 표시는 이 기기(휴대폰·브라우저)에만 저장돼서 다른 휴대폰과는 따로예요.</p>
+<p class="small">응모는 각 응모 폼이나 공식 페이지에서 직접 해요. 현황판은 응모했는지 알 수 없으니, 응모한 뒤 카드의 <b>응모 완료</b> 버튼을 눌러 주세요. 표시는 이 기기(휴대폰·브라우저)에만 저장돼요. 휴대폰과 피시를 같이 쓰면 위의 <b>다른 기기로 응모 완료 표시 옮기기</b>로 맞춰 주세요.</p>
 <p class="warn">⚠️ 당첨 안내라며 계좌·카드·인증번호를 묻거나 돈을 요구하면 사기예요. 기관 공식 누리집에서 당첨자 발표를 직접 확인하세요.</p>
 <p class="small" id="rule"></p>
 <details><summary>목록에서 뺀 이벤트</summary><ul id="exl"></ul></details>
@@ -153,18 +164,21 @@ const won=v=>v>=1e8?(Math.round(v/1e7)/10)+'억':v>=1e4?Math.round(v/1e4).toLoca
 const unk=v=>!v||v==='확인 못 함';
 const st=id=>state[id]?.s||'';
 const isOpen=e=>days(e.deadline)>=0;
+const shown=e=>!e.hidden||!!st(e.id);
+const live=()=>data.events.filter(shown);
+function migrate(){let ch=false;for(const e of data.events)for(const o of (e.oldIds||[]))if(state[o]){if(!state[e.id])state[e.id]=state[o];delete state[o];ch=true}if(ch)save()}
 const isRec=e=>isOpen(e)&&!st(e.id)&&e.score>=70;
 const snap=e=>({s:'applied',title:e.title,host:e.host,deadline:e.deadline,announce:e.announce,url:goUrl(e)||e.url||'',prizeValue:e.prizeValue||0,at:today()});
 const stLabel={applied:'응모 완료',won:'당첨',lost:'미당첨'};
 const ddText=d=>d<0?'마감':d===0?'D-DAY':'D-'+d;
 
 function pool(q){
-  const ev=data.events.filter(e=>e.form),t=today();
+  const ev=live().filter(e=>e.form||st(e.id)),t=today();
   const f={rec:isRec,dday:e=>isOpen(e)&&days(e.deadline)<=7,annToday:e=>e.announce===t,dueToday:e=>e.deadline===t,mine:e=>!!st(e.id),won:e=>st(e.id)==='won',open:isOpen,closed:e=>!isOpen(e)}[q||quick];
   return ev.filter(f);
 }
 function summary(){
-  const t=today(),ev=data.events,mine=Object.values(state);
+  const t=today(),ev=live(),mine=Object.values(state);
   const nWon=mine.filter(x=>x.s==='won').length,nLost=mine.filter(x=>x.s==='lost').length;
   const due=ev.filter(e=>e.deadline===t),soon=ev.filter(e=>days(e.deadline)===1);
   const ann=ev.filter(e=>e.announce===t);
@@ -174,13 +188,13 @@ function summary(){
   <div><span>오늘 마감</span><b class="c-due">${due.length}</b><small>내일 마감 ${soon.length}건</small></div>
   <div><span>오늘 발표</span><b class="c-ann">${ann.length}</b><small>결과 확인 대상</small></div>
   <div class="rec"><span>🔥 신청 추천</span><b>${rec.length}</b><small>D-3 이내 ${rec3.length}건</small></div>`;
-  $('subline').textContent=`${data.events.length}건 · ${data.checked.slice(5)} 확인 기준`;
+  $('subline').textContent=`${data.events.filter(e=>!e.hidden).length}건 · ${data.checked.slice(5)} 확인 기준`;
 }
 function chips(){
   $('quick').innerHTML=QUICK.map(([k,l])=>`<button class="q" data-q="${k}" aria-pressed="${k===quick}">${l}<em>${pool(k).length}</em></button>`).join('');
   $('types').innerHTML=TYPES.map(([k,l])=>`<button class="t" data-t="${k}" aria-pressed="${k===type}">${l}</button>`).join('');
   for(const b of document.querySelectorAll('.s'))b.setAttribute('aria-pressed',b.dataset.s===sort);
-  const open=data.events.filter(isOpen);
+  const open=live().filter(isOpen);
   const waiting=Object.values(state).filter(x=>x.s==='applied');
   const money=waiting.reduce((a,x)=>a+(x.prizeValue||0),0);
   $('strip').innerHTML=`🏆 공모전<b>${open.filter(e=>e.type==='contest').length}건</b> · 🎁 무인증<b>${open.filter(e=>e.type==='free').length}건</b> · 💰 발표 대기<b>${waiting.length}건${money?' ≈'+won(money):''}</b>`;
@@ -254,7 +268,7 @@ function meta(){
   $('meta').textContent=`이벤트 정보 확인일 ${data.checked}. 마감·경품은 바뀔 수 있으니 응모 전에 공식 페이지를 한 번 더 보세요.`;
   $('rule').textContent=data.rule?'넣는 기준: '+data.rule:'';$('exl').innerHTML=(data.excluded||[]).map(x=>`<li><b>${esc(x.title)}</b>: ${esc(x.why)}</li>`).join('');
 }
-function load(){return fetch('events.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.events)){data=j;meta();render()}}).catch(()=>{})}
+function load(){return fetch('events.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.events)){data=j;migrate();meta();render()}}).catch(()=>{})}
 const toggleFind=()=>{$('q').hidden=!$('q').hidden;if(!$('q').hidden)$('q').focus();else{query='';$('q').value='';render()}};
 $('quick').addEventListener('click',ev=>{const b=ev.target.closest('[data-q]');if(!b)return;quick=b.dataset.q;render()});
 $('types').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(!b)return;type=b.dataset.t;render()});
@@ -271,7 +285,32 @@ document.addEventListener('visibilitychange',back);window.addEventListener('page
 $('find').addEventListener('click',toggleFind);
 $('q').addEventListener('input',ev=>{query=ev.target.value.trim();render()});
 $('reload').addEventListener('click',load);
-meta();render();load();
+const SITE='https://p2827472.github.io/event-board/';
+const RANK={applied:1,lost:2,won:2};
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))};
+function syncCode(){const o={};for(const [id,r] of Object.entries(state))if(r&&r.s)o[id]=[r.s,r.at||'',r.title||''];return enc(o)}
+function syncMerge(code){
+  let o;try{o=dec(code)}catch(e){return -1}
+  if(!o||typeof o!=='object')return -1;
+  let n=0;
+  for(const [id,v] of Object.entries(o)){
+    if(!Array.isArray(v)||!RANK[v[0]])continue;
+    const cur=state[id];
+    if(cur&&(RANK[cur.s]||0)>=RANK[v[0]])continue;
+    const e=data.events.find(x=>x.id===id||(x.oldIds||[]).includes(id));
+    const key=e?e.id:id;
+    const base=state[key]||(e?snap(e):{title:v[2]||id});
+    state[key]={...base,s:v[0],at:v[1]||base.at};n++;
+  }
+  save();return n;
+}
+function syncFromText(txt){const m=String(txt||'').match(/sync=([A-Za-z0-9_-]+)/);return m?m[1]:String(txt||'').trim()}
+function syncHash(){try{const m=location.hash.match(/sync=([A-Za-z0-9_-]+)/);if(!m)return;const n=syncMerge(m[1]);history.replaceState(null,'',location.pathname+location.search);if(n>=0){$('sync').open=true;$('syncMsg').textContent=`다른 기기 표시 ${n}건을 합쳤어요.`}}catch(e){}}
+$('syncMake').addEventListener('click',()=>{const n=Object.keys(state).length;$('syncOut').value=SITE+'#sync='+syncCode();$('syncMsg').textContent=`표시 ${n}건을 담았어요. 복사해서 다른 기기에서 열어 주세요.`});
+$('syncCopy').addEventListener('click',()=>{const v=$('syncOut').value;if(!v){$('syncMsg').textContent='먼저 주소 만들기를 눌러 주세요.';return}const done=()=>{$('syncMsg').textContent='복사했어요.'};const fb=()=>{$('syncOut').select();try{document.execCommand('copy');done()}catch(e){$('syncMsg').textContent='칸을 길게 눌러 직접 복사해 주세요.'}};try{navigator.clipboard.writeText(v).then(done,fb)}catch(e){fb()}});
+$('syncGet').addEventListener('click',()=>{const c=syncFromText($('syncIn').value);if(!c){$('syncMsg').textContent='붙여 넣은 내용이 없어요.';return}const n=syncMerge(c);$('syncMsg').textContent=n<0?'코드를 읽지 못했어요. 주소 전체를 다시 붙여 넣어 주세요.':`표시 ${n}건을 합쳤어요.`;if(n>=0){$('syncIn').value='';render()}});
+migrate();syncHash();meta();render();load();
 }
 </script>
 </body>
