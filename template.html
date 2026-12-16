@@ -101,10 +101,16 @@ h3{margin:0;font-size:19px;line-height:1.35}
 details{font-size:15px;margin-top:8px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 details li{margin:4px 0}
-@media(max-width:420px){@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s,background .15s}}
+@media(max-width:420px){@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s,background .15s}}}
 .sync{margin:10px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px}
 .sync textarea,.sync input{width:100%;box-sizing:border-box;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg,transparent);color:inherit;margin:6px 0}
 .sync p{font-size:14px;color:var(--mute);margin:6px 0}
+
+@keyframes urgentPulse{0%,100%{border-color:var(--red);box-shadow:0 0 0 0 rgba(210,59,48,.0)}50%{border-color:var(--red);box-shadow:0 0 0 6px rgba(210,59,48,.35)}}
+@keyframes urgentBlink{0%,100%{opacity:1}50%{opacity:.25}}
+.card.urgent{border:2.5px solid var(--red);animation:urgentPulse 1.2s ease-in-out infinite}
+.card.urgent .b.dd{background:var(--red);color:#fff;animation:urgentBlink 1s steps(2,start) infinite}
+.urgentTag{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:4px 10px;margin-bottom:6px;animation:urgentBlink 1s steps(2,start) infinite}
 </style>
 </head>
 <body>
@@ -224,8 +230,9 @@ function card(e){
   const after=s?(s==='applied'?`<button class="mini" data-set="won" data-id="${esc(e.id)}">당첨</button><button class="mini" data-set="lost" data-id="${esc(e.id)}">미당첨</button>`:`<button class="mini" data-set="" data-id="${esc(e.id)}">되돌리기</button>`):'';
   const links=e.url&&e.url!==e.form?`<a class="sub2" href="${esc(e.url)}" target="_blank" rel="noopener">공지</a>`:'';
   const ask=(pending===e.id&&!s)?`<div class="ask">응모하셨어요? <button class="doneBtn" data-toggle="${esc(e.id)}" aria-pressed="false">완료로 표시</button><button class="mini" data-dismiss="1">아직이요</button></div>`:'';
-  return `<article class="card${s?' done':''}${d<0?' past':''}" id="c-${esc(e.id)}">
-  <div><h3>${title}</h3><div class="host">${esc(e.host)}</div>
+  const urg=!s&&d>=0&&d<=1;
+  return `<article class="card${s?' done':''}${d<0?' past':''}${urg?' urgent':''}" id="c-${esc(e.id)}">
+  <div>${urg?`<div class="urgentTag">🚨 ${d===0?'오늘 마감!':'내일 마감!'}</div>`:''}<h3>${title}</h3><div class="host">${esc(e.host)}</div>
   <div class="badges">${badges}</div>
   <div class="prize">🎁 ${prize}${win}</div>
   <div class="how">${esc(e.how)}</div>

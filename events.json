@@ -1,6 +1,35 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-16",
  "events": [
+  {
+   "id": "kipa-patent-ox-2026-12",
+   "title": "발명특허웹진 OX 퀴즈",
+   "host": "한국발명진흥회",
+   "type": "free",
+   "deadline": "2026-12-15",
+   "announce": null,
+   "announceNote": "확인 못 함",
+   "prize": "신세계 상품권 1만 원",
+   "prizeValue": 10000,
+   "winners": "확인 못 함",
+   "winnersN": 0,
+   "how": "웹진을 보고 OX 퀴즈에 답한 뒤 연락처 입력.",
+   "asks": "휴대전화 번호",
+   "rules": "확인 못 함",
+   "score": 70,
+   "why": "오늘 마감, 1분이면 끝남",
+   "url": null,
+   "verified": false,
+   "pasted": true,
+   "form": "https://form.naver.com/GDesoNMFXyw",
+   "source": "붙여 주신 목록(기관 공식 공지는 못 찾음)",
+   "quiz": true,
+   "answer": "",
+   "answerNote": "문항 못 봄(네이버 폼이 제 쪽에서 안 열려요)",
+   "note": "공식 공지 확인 못 함. 응모: 네이버 폼(휴대폰에서 열림). 경품·마감은 붙여 주신 목록 기준이에요.",
+   "hidden": true,
+   "hiddenWhy": "12월 15일 마감"
+  },
   {
    "id": "goodprice-survey-2026",
    "title": "착한가격업소·홈페이지 이용자 만족도 설문",
@@ -49,6 +78,104 @@
    "answer": "온에어",
    "answerSource": "국민연금 온에어 누리집 이름(npsonair.kr 제목·로고)",
    "note": "응모: 네이버 폼(휴대폰에서 열림). 검증: 공식 공지 직접 확인(2026-12-14)"
+  },
+  {
+   "id": "daegu-dalpaengi-95-quiz-2026-12",
+   "title": "대구마을센터 웹진 『달팽이』 95호 독자 퀴즈",
+   "host": "대구시마을공동체만들기지원센터",
+   "type": "free",
+   "deadline": "2026-12-16",
+   "announce": "2026-12-17",
+   "announceNote": "12월 17일 발표(응모 폼 안내)",
+   "prize": "커피 쿠폰",
+   "prizeValue": 4500,
+   "winners": "정답자 중 25명",
+   "winnersN": 25,
+   "how": "웹진 95호 콘텐츠가 아닌 것을 고르는 객관식 1문항과 짧은 설문(알게 된 경로, 구독 이유) 뒤 이름·휴대폰 번호 입력. 이메일은 선택.",
+   "asks": "이름, 휴대폰 번호, 성별, 연령대(이메일은 선택)",
+   "rules": "확인 못 함",
+   "score": 74,
+   "why": "오늘 마감, 1분이면 끝나고 로그인 없음",
+   "url": null,
+   "verified": false,
+   "pasted": true,
+   "form": "https://forms.gle/CfQ7eDs7gGLE1GLAA",
+   "source": "붙여 주신 목록(기관 공식 공지는 못 찾음, 응모 폼은 직접 확인)",
+   "quiz": true,
+   "answer": "",
+   "answerNote": "붙여 주신 목록엔 4번(2026 성동구 도시재생지 탐방)이라고 나와요. 웹진 본문은 못 봐서 확인 못 함",
+   "note": "공식 공지 확인 못 함. 응모: 구글 폼(로그인 없이 열림). 폼에는 25명 추첨으로 나와 있어 목록의 15명 대신 폼 기준으로 적었어요(2026-12-16 확인)."
+  },
+  {
+   "id": "kto-budget-saving-vote-2026-12",
+   "title": "한국관광공사 예산절감 사례 투표",
+   "host": "한국관광공사",
+   "type": "free",
+   "deadline": "2026-12-17",
+   "announce": null,
+   "announceNote": "확인 못 함",
+   "prize": "네이버페이 5,000원",
+   "prizeValue": 5000,
+   "winners": "100명",
+   "winnersN": 100,
+   "how": "예산절감 사례 중 골라 투표하고 연락처 입력. 마감은 12월 17일 오전 10시.",
+   "asks": "확인 못 함",
+   "rules": "확인 못 함",
+   "score": 70,
+   "why": "투표만 하면 되고 100명 추첨, 다만 내일 오전 10시 마감",
+   "url": null,
+   "verified": false,
+   "pasted": true,
+   "form": "https://form.naver.com/response/6Ej5aOo90Sa",
+   "source": "붙여 주신 목록(기관 공식 공지는 못 찾음)",
+   "note": "공식 공지 확인 못 함. 응모: 네이버 폼(휴대폰에서 열림, 제 쪽에서는 안 열려 내용 확인 못 함). 마감·경품은 붙여 주신 목록 기준이에요. 마감이 12월 17일 오전 10시라 오늘 하는 게 안전해요."
+  },
+  {
+   "id": "kmrb-family-media-pledge-survey-2026",
+   "title": "영상물등급위원회 「우리 가족 미디어 서약」 캠페인 설문",
+   "host": "영상물등급위원회",
+   "type": "free",
+   "deadline": "2026-12-18",
+   "announce": "2026-12-21",
+   "announceNote": "경품은 12월 중 발송",
+   "prize": "네이버페이 포인트 1만 원",
+   "prizeValue": 10000,
+   "winners": "206명",
+   "winnersN": 206,
+   "how": "3분 설문(캠페인 참여 안 해도 됨). 경품 받으려면 개인정보 동의 후 이름·휴대전화 번호 입력. 중복 응모는 제외될 수 있음.",
+   "asks": "이름, 휴대전화 번호",
+   "rules": "중복·부정 응모는 추첨 제외",
+   "score": 86,
+   "why": "1만 원에 206명 추첨, 3분 설문",
+   "url": null,
+   "verified": false,
+   "pasted": true,
+   "form": "https://docs.google.com/forms/d/e/1FAIpQLScEnR5A2K11BbPC6IqS9OUfgIMxGrkosXcUm49Gj2ADoSOdug/viewform",
+   "source": "붙여 주신 목록(기관 공식 공지는 못 찾음, 응모 폼은 직접 확인)",
+   "note": "공식 공지 확인 못 함(영등위 누리집에 이벤트 공지 없음). 응모: 구글 폼(로그인 없이 열림). 폼에 적힌 기간이 12월 18일까지라 목록의 17일 대신 폼 기준으로 적었어요(2026-12-16 확인)."
+  },
+  {
+   "id": "ktc-homepage-survey-2026",
+   "title": "무역위원회 2026년 홈페이지 만족도 설문조사",
+   "host": "산업통상부 무역위원회",
+   "type": "free",
+   "deadline": "2026-12-18",
+   "announce": null,
+   "announceNote": "당첨자 개별 통보(12월 안)",
+   "prize": "모바일 상품권 1만 원",
+   "prizeValue": 10000,
+   "winners": "150명",
+   "winnersN": 150,
+   "how": "공지에 걸린 설문 링크로 홈페이지 만족도 설문 참여. 대상은 최근 1년 안에 무역위원회 홈페이지를 이용한 사람.",
+   "asks": "확인 못 함",
+   "rules": "확인 못 함",
+   "score": 72,
+   "why": "1만 원에 150명 추첨",
+   "url": "https://www.ktc.go.kr/noticeView.do?bbsId=313&menuId=23",
+   "verified": true,
+   "form": "https://survey.panel.co.kr/156658",
+   "source": "무역위원회 누리집 공지(ktc.go.kr)",
+   "note": "응모: 설문조사 회사 페이지(공식 공지에 걸린 주소). 검증: 공식 공지 직접 확인(2026-12-16). 공지 대상이 '최근 1년 홈페이지 이용자'예요."
   },
   {
    "id": "donghak-newsletter-survey-2026-12",
@@ -171,7 +298,9 @@
    "quiz": true,
    "answer": "",
    "answerNote": "문항 못 봄(영상을 보고 푸는 문제예요)",
-   "note": "공식 공지 확인 못 함"
+   "note": "공식 공지 확인 못 함",
+   "hidden": true,
+   "hiddenWhy": "2026-12-14 마감"
   },
   {
    "id": "mois-ai-ox-2026-12",
@@ -197,7 +326,9 @@
    "source": "붙여 주신 목록(기관 공식 공지는 못 찾음)",
    "quiz": true,
    "answer": "",
-   "answerNote": "문항 못 봄(스모어 화면이 제 쪽에서 안 열려요)"
+   "answerNote": "문항 못 봄(스모어 화면이 제 쪽에서 안 열려요)",
+   "hidden": true,
+   "hiddenWhy": "12월 15일 마감"
   },
   {
    "id": "mois-ai-match-2026-12",
@@ -220,7 +351,9 @@
    "announceNote": "확인 못 함",
    "pasted": true,
    "form": "https://smore.im/quiz/8Uy2HmTFsA",
-   "source": "붙여 주신 목록(기관 공식 공지는 못 찾음)"
+   "source": "붙여 주신 목록(기관 공식 공지는 못 찾음)",
+   "hidden": true,
+   "hiddenWhy": "12월 15일 마감"
   },
   {
    "id": "hf-regulation-survey-2026",
@@ -712,12 +845,13 @@
    "score": 54,
    "why": "합쳐서 300명 추첨",
    "verified": false,
-   "note": "붙여 주신 목록 기준이에요. 응모 폼이 네이버폼 등이라 제가 공식 글을 직접 열어 보지 못했어요. 링크는 붙여 주신 글에 있어요.",
+   "note": "공식 공지 확인 못 함. 응모: 네이버 폼(휴대폰에서 열림). 2026-12-15 보내 주신 주소로 넣었어요. 인천 계양구 관광 설문이에요.",
    "rules": "확인 못 함",
    "announceNote": "확인 못 함",
    "url": null,
-   "hidden": true,
-   "hiddenWhy": "붙여 주신 목록의 폼 주소가 중간에 잘려 있어 정확한 주소를 알 수 없음(주소를 짐작해서 넣지 않음)"
+   "form": "https://form.naver.com/1zoq55zrvGV",
+   "pasted": true,
+   "source": "붙여 주신 목록(기관 공식 공지는 못 찾음)"
   },
   {
    "id": "tp-pr-survey-2026",
@@ -1018,6 +1152,22 @@
   {
    "title": "광해광업공단 골든벨·교육부 행복한교육·과학관협회 OX 퀴즈",
    "why": "정리 사이트에만 있고 실제 응모 화면 주소를 못 찾아 뺌"
+  },
+  {
+   "title": "성인지통계 2026년 12월 퀴즈 이벤트(한국여성정책연구원)",
+   "why": "마감일·경품·당첨 인원을 공식 페이지에서 확인 못 함"
+  },
+  {
+   "title": "경북여성정책개발원 성과보고회 기념 퀴즈",
+   "why": "공식 SNS 팔로우·좋아요·댓글이 조건이라 뺌"
+  },
+  {
+   "title": "하남시 올해의 시정 뉴스 투표",
+   "why": "하남시 SNS나 소식지 구독이 조건이라 뺌"
+  },
+  {
+   "title": "소상공인지식배움터 AI 학습 지원 서비스 만족도 조사",
+   "why": "공식 공지와 응모 주소를 찾지 못함"
   }
  ],
  "rule": "기관 공식 누리집이나 공식 계정 공지에서 시작한 이벤트만 넣어요. 네이버폼·구글폼·스모어·카카오 비즈폼은 공식 공지에 직접 걸린 것만. 계좌·카드·주민번호 전체·인증번호·비밀번호·입금을 요구하거나, 기관을 흉내 낸 주소, 출처 없는 단축 링크는 피싱 의심으로 빼요. 기관 SNS 구독·팔로우·좋아요·채널 추가 인증이 필요한 이벤트와, 응모 폼 주소를 못 찾은 이벤트도 빼요. 붙여 주신 목록에서 폼 주소가 온전하고 폼 서비스(구글 폼·스모어·카카오 비즈폼) 자체 주소인 것만 \"공식 공지 확인 못 함\" 표시를 달아 아래쪽에 넣어요."
